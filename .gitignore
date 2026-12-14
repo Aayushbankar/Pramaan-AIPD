@@ -1,0 +1,55 @@
+venv
+data/raw/
+data/processed/
+__pycache__/
+.pytest_cache/
+.coverage
+htmlcov/
+.ruff_cache/
+.ipynb_checkpoints/
+
+# Frontend / desktop (separate release channels)
+frontend/node_modules/
+frontend/.next/
+frontend/out/
+frontend/dist/
+frontend/target/
+frontend/src-tauri/target/
+
+# Secrets — never commit keys
+.env
+.env.local
+*.pem
+
+
+# Real engine output — bulk, regenerate via scripts/run_experiments.py
+experiments/equity_curves/
+
+# LaTeX build artifacts (keep the .tex and the .pdf)
+*.aux
+*.log
+*.out
+*.toc
+*.lof
+*.lot
+
+# Databases
+*.db
+*.db-shm
+*.db-wal
+pramaan_runs.db
+*.synctex.gz
+*.fls
+*.fdb_latexmk
+
+# Python packaging build junk
+*.egg-info/
+
+# Compiled distribution binaries (published via GitHub Releases)
+target/
+dist/*.deb
+dist/*.tar.gz
+dist/pramaan-desktop
+
+SUBMISSION_BUNDLE/
+Pramaan_Submission_DI05000341.zip
