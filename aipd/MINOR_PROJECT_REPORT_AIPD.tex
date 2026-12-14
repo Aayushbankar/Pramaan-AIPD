@@ -1,0 +1,26 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.5cm]{geometry}\usepackage{graphicx}\usepackage{hyperref}\usepackage{booktabs}
+\graphicspath{{./}}
+\title{Pramaan --- Responsible AI Product Design --- GTU Minor Project Report (DI05016021)}
+\author{Name: \_\_\_\_\_\_\_\_\_\_\_\_\_\_ \quad Enrollment: \_\_\_\_\_\_\_\_\_\_\_\_\_\_}
+\date{}
+\begin{document}\maketitle\tableofcontents\newpage
+\section{Introduction: AI Product vs AI Tool}
+A tool does one generic task; a product wraps data, model, interface and feedback around one user job. Pramaan's job: stop an Indian retail investor from trusting a cost-blind, overfit backtest. Headline result from real artifacts: 133-config sweep, PBO 60.0\% (95\% CI [44.4\%, 73.3\%]), 0 of 133 configs reach DSR $\ge$ 0.95 --- the honest negative result is the finding.
+\section{Why Analytical AI, Not Generative AI (Model Selection, Unit 1.7-1.8)}
+Backtest numbers must be reproducible byte-for-byte (run\_id hash). An LLM cannot guarantee that. Pramaan therefore uses a deterministic event-driven engine (T+1 fills), versioned statutory cost profiles, and Bailey-Lopez de Prado DSR/CPCV statistics. Generative AI is proposed only as a metered, human-approved explainer over engine JSON (Practical 8), never as the calculator.
+\section{System Architecture}
+\begin{figure}[h]\centering\includegraphics[width=0.95\textwidth]{diagrams/architecture.png}\caption{Data -> Analytical Model -> Interface, with feedback via trial ledger and human-in-the-loop.}\end{figure}
+\section{Design Thinking: Persona, Empathy, Journey}
+Fictional persona Priya (28, first-time investor) and her journey from reel to verdict are in Practical 4; the trust moment is the red/amber PBO verdict, not the equity chart.
+\section{Product Strategy: MVP, Prioritization, Business Model}
+MVP shipped as engine+CLI+fallback; web/desktop were gated Could-haves (Practical 6 matrix). Monetization: free Apache-2.0 core, Pro subscription for hosted replay/explainer (Practical 7 BMC).
+\section{AI Integration, Cost and Security}
+FastAPI surface is real and tested (73 tests). Token-cost analogue today is rupees of statutory friction per trade (round trip Rs. 285.38 = 28.54 bps). Future LLM calls: budget-capped, cached by run\_id, keys env-only, human-approved output.
+\section{Responsible AI: Privacy, Ethics, Risk}
+No personal data is collected by design (Practical 11, DPDP-aligned plan). Risk register (Practical 12) maps lookahead, overfitting, survivorship, prompt injection and key-leak threats to shipped mitigations. Limitations (survivorship bias, daily bars, long-only, no live trading) are features of the viva, not footnotes.
+\section{Evaluation and Demo}
+Evaluation: 73/73 tests, experiment\_log.csv (SMA(20,50) Sharpe 0.53 costs-on), sweep/PBO artifacts. Demo script (2-3 min) in Practical 10: configure -> Profit Mirage -> Tollgate -> PBO verdict -> Honesty Report.
+\section{Conclusion and Future Scope}
+Scope delivered: honest analytical-AI product with real evidence. Future: GenAI explainer (human-in-loop), hosted Pro tier, broader survivorship-free dataset. The technical 47-page Pramaan report from the previous minor project is retained in this repository as Appendix evidence (docs/Pramaan\_Report\_Team.pdf).
+\end{document}
