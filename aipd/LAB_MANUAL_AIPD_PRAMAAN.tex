@@ -1,443 +1,1149 @@
 \documentclass[11pt,a4paper]{article}
-\usepackage[margin=2.2cm]{geometry}\usepackage{graphicx}\usepackage{hyperref}\usepackage{longtable}\usepackage{booktabs}
+\usepackage[margin=2.2cm]{geometry}\usepackage{graphicx}\usepackage{hyperref}\usepackage{longtable}\usepackage{booktabs}\usepackage{enumitem}\usepackage{amssymb}
 \graphicspath{{./}}
+\setlength{\parskip}{4pt}
 \title{AI Product Design (DI05016021) --- Laboratory Manual (Filled) --- Product: Pramaan}
-\author{Name: \_\_\_\_\_\_\_\_\_\_\_\_\_\_ \quad Enrollment No.: \_\_\_\_\_\_\_\_\_\_\_\_\_\_ \quad Branch: Information Technology, 5th Semester}
-\date{Academic Term: \_\_\_\_\_\_\_\_\_\_\_\_\_\_}
+\author{Name: \_\_\_\_\_\_\_\_\_\_\_\_\_\_ \quad Enrollment No.: \_\_\_\_\_\_\_\_\_\_\_\_\_\_ \quad Branch: IT, 5th Semester \quad Institute: \_\_\_\_\_\_\_\_\_\_\_\_\_\_}
+\date{Academic Term: \_\_\_\_\_\_\_\_\_\_}
 \begin{document}\maketitle
 \tableofcontents\newpage
+
 \section*{Certificate}\addcontentsline{toc}{section}{Certificate}
-This is to certify that the above student has satisfactorily completed the term work in ``AI Product Design (DI05016021)'' for the academic year \_\_\_\_\_ prescribed in GTU Curriculum.\\\\[2cm]
-Place: \_\_\_\_\_\_\_\_\_\_ \quad Date: \_\_\_\_\_\_\_\_\_\_\\\\[2cm]
+This is to certify that Mr./Ms \_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_ Enrollment No. \_\_\_\_\_\_\_\_\_\_\_\_ of 5th Semester of Diploma in Information Technology of \_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_ (GTU Code) has satisfactorily completed the term work in course ``AI Product Design (DI05016021)'' for the academic year \_\_\_\_\_ term \_\_\_\_\_ prescribed in GTU Curriculum.\\[2cm]
+Place: \_\_\_\_\_\_\_\_\_ \quad Date: \_\_\_\_\_\_\_\_\_\_\\[2.5cm]
 Signature of Course Faculty \hfill Head of the Department\newpage
+
 \section*{Preface}\addcontentsline{toc}{section}{Preface}
-This filled manual reuses one real product --- \textbf{Pramaan}, an analytical-AI backtesting product for NSE equities --- across all 12 practicals of DI05016021, so that architecture, persona, MVP, business model, API plan, campaign, privacy policy and risk register describe the same product. Pramaan is deliberately \textbf{analytical AI, not generative AI}: a deterministic T+1 engine with the full Indian statutory cost stack and DSR/CPCV overfitting diagnostics, because backtest claims must be reproducible. A metered, human-approved GenAI explainer is proposed (not claimed as shipped) in Practical 8. All numbers come from committed experiment artifacts in this repository (see EVIDENCE\_MAP.md); limitations are disclosed, per Responsible AI practice.\newpage
+Artificial Intelligence is transforming how products are designed, developed and delivered. This laboratory manual is prepared according to the AI Product Design syllabus for Diploma students and provides practical experiments on problem identification, user persona creation, journey mapping, AI product lifecycle, MVP, feature prioritization, monetization, Business Model Canvas, AI APIs, token costs and AI evaluation. \textbf{Filled-product note:} all 12 practicals use one real product --- \textbf{Pramaan}, an analytical-AI backtesting product for NSE equities (deterministic T+1 engine, full Indian statutory cost stack, DSR/CPCV overfitting verdict) --- because the manual instructs students to reuse Practical No.1's idea throughout. A GenAI explainer is \textit{proposed} in Practical 8 with human-in-the-loop review; it is not claimed as shipped. All numbers trace to committed artifacts in the companion repository (see EVIDENCE\_MAP.md).\newpage
 
-\section*{Practical 1: Define AI product idea, problem statement, target users, and minimum 3 core features}
-\addcontentsline{toc}{section}{Practical 1: Define AI product idea, problem statement, target users, and minimum 3 core features}
-Problem statement
+\section*{Programme Outcomes (POs)}\addcontentsline{toc}{section}{Programme Outcomes}
+PO-01 Apply knowledge of mathematics, science, engineering fundamentals and specialization to practical procedures. PO-02 Identify and analyse well-defined engineering problems. PO-03 Design solutions with public health/safety and societal consideration. PO-04 Conduct investigations using codes/catalogues and standard tests. PO-05 Apply appropriate techniques, resources and modern IT tools, aware of limitations. PO-06 Evaluate sustainable-development impacts (society, economy, health/safety, legal, environment). PO-07 Commit to professional ethics and compliance with laws. PO-08 Function effectively individually and in teams. PO-09 Communicate effectively and document. PO-10 Demonstrate engineering-management awareness as team member/leader. PO-11 Recognise need for independent updating.\newpage
 
-Retail investors in India routinely trust strategy screenshots and influencer backtests that ignore statutory costs and overfitting. A strategy that looks profitable gross can lose money net of STT/stamp duty/GST/DP charges, and a tuned strategy can be pure curve-fitting. There is no honest, India-specific tool that forces a strategy to prove itself before real money is deployed.
+\section*{Practical Outcome -- Course Outcome Matrix}\addcontentsline{toc}{section}{PO-CO Matrix}
+Course Outcomes: CO1 Describe fundamental concepts of AI products/models. CO2 Use design thinking for user-centric AI. CO3 Utilise product lifecycle, prioritization and business models. CO4 Discuss AI in social media/content/recommendation and risks. CO5 Explain privacy, governance, responsible AI. CO6 Apply AI-threat knowledge to mitigations.
+\begin{center}\begin{tabular}{p{0.7cm}p{9.5cm}cccccc}
+\toprule Sr. & Practical Outcome & CO1 & CO2 & CO3 & CO4 & CO5 & CO6\\\midrule
+1&Define AI product idea, problem, users, 3 core features&$\checkmark$&&&&&\\
+2&Architecture: Data, Model, Interface, Feedback&$\checkmark$&&&&&\\
+3&Data components, classification, risks&$\checkmark$&&&&$\checkmark$&\\
+4&Persona, Empathy Map, Journey Map&&$\checkmark$&&&&\\
+5&Interaction flow + UI wireframe&&$\checkmark$&&&&\\
+6&MVP + prioritization matrix&&&$\checkmark$&&&\\
+7&Business Model Canvas + monetization&&&$\checkmark$&&&\\
+8&AI integration plan: API, cost, security&&&$\checkmark$&&&\\
+9&Social media campaign + content&&&&$\checkmark$&&\\
+10&No-code prototype + demo video&&&&$\checkmark$&&\\
+11&Data Protection Plan + Ethical Policy&&&&&$\checkmark$&\\
+12&AI risk assessment + mitigation&&&&&&$\checkmark$\\
+\bottomrule\end{tabular}\end{center}\newpage
 
-AI product idea
+\section*{Guidelines to Course Faculty}\addcontentsline{toc}{section}{Guidelines}
+1. Demonstrate each experiment with implementation strategies from the curriculum. 2. Explain industrial relevance before each experiment. 3. Involve all students hands-on. 4. Ensure skills develop by questioning. 5. Use 2 lab hours effectively; complete write-up with quiz. 6. Encourage peer learning via fast learners.
 
-Pramaan -- an honest backtesting product for Indian (NSE) equities: Prove your edge before you deploy a rupee. It is an analytical-AI product (deterministic event-driven simulation + statistics), deliberately not an LLM, because backtest results must be reproducible and auditable. A future GenAI explainer layer is proposed in Practical 8.
+\section*{Instructions for Students}\addcontentsline{toc}{section}{Instructions}
+1. Work in groups; record all observations. 2. Develop industry maintenance skills. 3. Build hands-on confidence. 4. Evolve more ideas and innovations. 5. Refer to magazines/data books. 6. Submit practicals on date/time. 7. Prepare well before viva/write-up submission.\newpage
 
-Target users
+\section*{Practical No.1: Define AI product idea, problem statement, target users, and minimum 3 core}\addcontentsline{toc}{section}{Practical 1}
+Date: ....................\\
 
-(1) Retail investors testing their own strategies, (2) diploma/engineering students learning quant finance honestly, (3) small research hobbyists. Fictional primary persona detailed in Practical 4.
+\subsection*{A. Objective:}
+The objective of this practical is to make students understand the process of identifying a real-world problem, defining an AI product idea, identifying target users, and specifying minimum core features for an AI-based solution.
 
-Minimum 3 core features
 
-1) Zero-lookahead T+1 execution engine -- signal on day T fills at day T+1 open. 2) Full Indian statutory cost stack -- STT, stamp duty, GST, exchange turnover, SEBI fee, DP charge, market impact (round trip Rs. 285.38 = 28.54 bps on standard\_discount\_2024). 3) Overfitting verdict -- Deflated Sharpe Ratio + Combinatorial Purged CV/Probability of Backtest Overfitting, so the user sees whether the edge is real (133-config sweep: PBO 60.0\%, 95\% CI [44.4\%, 73.3\%]; 0 of 133 configs reach DSR greater-than 0.95).
+\subsection*{B. Expected Program Outcomes (POs):}
+PO2, PO3, PO9
 
-AI tool vs AI product
 
-A tool (e.g. a generic calculator/LLM chat) does one generic task. A product wraps data+model+interface+feedback+trust for a specific user job -- Pramaan owns the NSE data pipeline, cost model, validation statistics, UI, trial ledger and honesty report.
+\subsection*{C. Expected Skills to be developed based on competency:}
+- Problem identification and analysis skill - AI product ideation skill - Requirement analysis skill - Report writing and communication skill
 
-Observations
+
+\subsection*{D. Expected Course Outcomes (Cos)}
+CO1: Describe the fundamental concepts of AI products and AI models.
+
+
+\subsection*{E. Practical Outcome (PRo)}
+Define AI product idea, problem statement, target users, and minimum three core features.
+
+
+\subsection*{F. Expected Affective domain Outcome (ADos)}
+Work effectively as an individual or team member during AI product ideation activities.
+
+
+\subsection*{G. Prerequisite Theory:}
+- Introduction to AI products - Difference between AI tool and AI product - Basic understanding of problem-solving techniques - Awareness of digital platforms and AI applications
+
+
+\subsection*{H. Resources/Equipment Required}
+Sr. No. Instrument/Equipment /Components/Trainer kit Specification Quanti ty 1 Laptop/Desktop with Internet Connection Any processor above i3 and any operating system 1 2 AI Idea Generation Tool (ChatGPT or similar) Web-based AI platform 1
+
+
+\subsection*{I. Safety and necessary Precautions followed}
+a. Keep all computers clean and free from dust. b. Ensure proper electrical grounding and safe power connections. c. Use antivirus software for system protection. d. Follow ethical guidelines while generating AI-based ideas. e. Avoid using unauthorized or inappropriate online resources.
+
+
+\subsection*{J. Procedure to be followed/Source code:}
+a. Select a real-world problem related to education, healthcare, transportation, agriculture, or social media. b. Write a clear problem statement. c. Identify target users and their needs. d. Define the AI product idea that addresses the problem. e. List at least three core features of the proposed AI product. f. Prepare a short report describing the problem, users, and features.
+
+
+\subsection*{K. Observations and Calculations/Input-Output (Filled for Pramaan)}
+
+\textbf{Problem statement:} Retail investors in India routinely trust strategy screenshots and influencer backtests that ignore statutory costs and overfitting. A strategy that looks profitable gross can lose money net of STT/stamp duty/GST/DP charges, and a tuned strategy can be pure curve-fitting. There is no honest, India-specific tool that forces a strategy to prove itself before real money is deployed.
+
+
+\textbf{AI product idea:} Pramaan -- an honest backtesting product for Indian (NSE) equities: Prove your edge before you deploy a rupee. It is an analytical-AI product (deterministic event-driven simulation + statistics), deliberately not an LLM, because backtest results must be reproducible and auditable. A future GenAI explainer layer is proposed in Practical 8.
+
+
+\textbf{Target users:} (1) Retail investors testing their own strategies, (2) diploma/engineering students learning quant finance honestly, (3) small research hobbyists. Fictional primary persona detailed in Practical 4.
+
+
+\textbf{Minimum 3 core features:} 1) Zero-lookahead T+1 execution engine -- signal on day T fills at day T+1 open. 2) Full Indian statutory cost stack -- STT, stamp duty, GST, exchange turnover, SEBI fee, DP charge, market impact (round trip Rs. 285.38 = 28.54 bps on standard\_discount\_2024). 3) Overfitting verdict -- Deflated Sharpe Ratio + Combinatorial Purged CV/Probability of Backtest Overfitting, so the user sees whether the edge is real (133-config sweep: PBO 60.0\%, 95\% CI [44.4\%, 73.3\%]; 0 of 133 configs reach DSR at least 0.95).
+
+
+\textbf{AI tool vs AI product:} A tool (e.g. a generic calculator/LLM chat) does one generic task. A product wraps data+model+interface+feedback+trust for a specific user job -- Pramaan owns the NSE data pipeline, cost model, validation statistics, UI, trial ledger and honesty report.
+
 
 Existing evidence: 73/73 pytest passed; baseline SMA(20,50) on 10 NSE stocks 2019--2024, costs ON: Sharpe 0.53 (experiment\_log.csv run bf3f93a2fb4a); costs OFF Sharpe is higher -- the gap itself is the product's teaching moment (Profit Mirage).
 
-Conclusion
 
+\vspace{2cm}
+\hrulefill\ (observation space)\newpage
+
+\subsection*{L. Conclusion}
 A well-scoped problem (dishonest backtests), named users, and 3 core features that map 1:1 to engine parts make Pramaan a workable AIPD product idea with real evidence, not a slide-only concept.
 
-Quiz answers
 
-AI product = data+model+interface+feedback solving a user problem end-to-end. AI tool = single-purpose utility. Problem statement = who suffers, what, why, measurable. Target users matter because costs/features differ by capital and skill. Core features = smallest set delivering the promised value.
-
-References
-
-- GTU AIPD syllabus DI05016021 (Units above)
-
-- /home/legion/projects/Quantlab repo artefacts cited per section (README, ARCHITECTURE.md, experiments/, privacy-policy.md) -- see EVIDENCE\_MAP.md
+\subsection*{M. Practical related Quiz.}
+- What is an AI product? - How is an AI product different from an AI tool? - What is a problem statement? - Why is identifying target users important in product design? - What are core features in an AI product?
 
 
-\section*{Practical 2: Draw conceptual AI system architecture showing Data, Model, Interface, and Feedback Loop}
-\addcontentsline{toc}{section}{Practical 2: Draw conceptual AI system architecture showing Data, Model, Interface, and Feedback Loop}
-Data
+\subsection*{N. References / Suggestions}
+- https://chat.openai.com - https://www.notion.so - https://www.canva.com
 
-NSE daily OHLCV 2019\_completed--2024 for 10 liquid stocks (RELIANCE, TCS, INFY, HDFCBANK, ICICIBANK, SBIN, ITC, HINDUNILVR, LT, BHARTIARTL), SHA-256 manifest (data/manifest.json), seeded offline fixtures for tests.
 
-Model
+\textbf{Pramaan evidence:} see EVIDENCE\_MAP.md (experiments/, src/api/, cost\_profiles/, privacy-policy.md).
 
-Analytical-AI core: event-driven backtest engine (T+1 fills), versioned Indian cost profiles (cost\_profiles/), strategies (SMA, RSI, Momentum, Bollinger, Buy\&Hold), analytics (Sharpe/Sortino, DSR, CPCV/PBO). Model selection rationale (Unit 1.8): deterministic statistics chosen over ML/LLM for auditability with only ~1,480 bars/stock.
 
-Interface
+\subsection*{O. Assessment-Rubrics}
+\begin{longtable}{p{3.2cm}p{1.6cm}p{3.4cm}p{3.4cm}p{3.2cm}p{1.2cm}}
+\toprule Criteria & Weightage & Good (5-4) & Satisfactory (3-2) & Need Improvement (1-0) & Marks\\\midrule
+\endfirsthead
+C1: Problem Understanding \& Analysis & 20\% & Clearly understands problem and user requirements & Partial understanding, minor gaps & Limited understanding & \\
+C2: Application of Knowledge \& Skills & 20\% & Correctly applies concepts, methods, tools & Partially applies, minor errors & Limited/incorrect application & \\
+C3: Quality \& Creativity of Output & 20\% & Complete, accurate, creative, meets all requirements & Partially complete/accurate & Incomplete or does not meet requirements & \\
+C4: Interpretation \& Justification & 20\% & Clearly explains results, justifies decisions & Partial explanation & Unclear/incomplete explanation & \\
+C5: Documentation \& Presentation & 20\% & Well-organised, properly documented & Adequately documented, minor issues & Poorly organised/incomplete & \\
+\bottomrule
+\end{longtable}
+Total Marks: \_\_\_\_\_\_\_\_ \qquad Signature: \_\_\_\_\_\_\_\_\_\_\_\_
 
-FastAPI (src/api/: /health /strategies /universe /run /report/{run\_id}) + Next.js workstation (Profit Mirage, Statutory Tollgate, Overfitting, Ledger tabs) + CLI (pramaan) + Streamlit fallback.
+\newpage
 
-Feedback loop
+\section*{Practical No.2: Draw conceptual AI system architecture showing Data, Model, Interface, and}\addcontentsline{toc}{section}{Practical 2}
+Date: ....................\\
 
-Every run is stored in SQLite trial ledger with run\_id = hash(strategy+params+universe+dates+cost\_version). Sweep results feed DSR cross-trial variance; user reads Honesty Report and revises strategy -- human-in-the-loop before any real deployment. No live trading, ever.
+\subsection*{B. Expected Program Outcomes (POs):}
+PO1, PO3, PO5
 
-Observations
+
+\subsection*{C. Expected Skills to be developed based on competency:}
+- System analysis skill - Architecture diagram preparation skill - Technical documentation skill
+
+
+\subsection*{D. Expected Course Outcomes (Cos)}
+CO1: Describe the fundamental concepts of AI products and AI models.
+
+
+\subsection*{E. Practical Outcome (PRo)}
+Draw conceptual AI system architecture showing Data, Model, Interface, and Feedback Loop.
+
+
+\subsection*{F. Expected Affective domain Outcome (ADos)}
+Demonstrate systematic thinking while representing AI system components.
+
+
+\subsection*{G. Prerequisite Theory:}
+- Components of AI systems: Data, Model, Interface, Feedback Loop - Basic AI system architecture - Human-in-the-loop systems
+
+
+\subsection*{H. Resources/Equipment Required}
+Sr. No. Instrument/Equipment /Components/Trainer kit Specification Quanti ty 1 Laptop/Desktop with Internet Connection Any processor above i3 and any operating system 1 2 AI Idea Generation Tool (ChatGPT or similar) Web-based AI platform 1
+
+
+\subsection*{I. Safety and necessary Precautions followed}
+a Use only authorized software tools. b. Save work periodically to avoid data loss. c. Maintain proper computer usage practices.
+
+
+\subsection*{J. Procedure to be followed/Source code:}
+a. Select the AI product idea from Practical No.1. b. Identify the data source(s) required by the AI product. c. Identify the AI model component conceptually. d. Identify the user interface through which users interact with the system. e. Add a feedback loop showing how user feedback improves the system. f. Draw the complete conceptual architecture diagram using a suitable tool. g. Label all components clearly.
+
+
+\subsection*{K. Observations and Calculations/Input-Output (Filled for Pramaan)}
+
+\textbf{Data:} NSE daily OHLCV 2019\_completed--2024 for 10 liquid stocks (RELIANCE, TCS, INFY, HDFCBANK, ICICIBANK, SBIN, ITC, HINDUNILVR, LT, BHARTIARTL), SHA-256 manifest (data/manifest.json), seeded offline fixtures for tests.
+
+
+\textbf{Model:} Analytical-AI core: event-driven backtest engine (T+1 fills), versioned Indian cost profiles (cost\_profiles/), strategies (SMA, RSI, Momentum, Bollinger, Buy\&Hold), analytics (Sharpe/Sortino, DSR, CPCV/PBO). Model selection rationale (Unit 1.8): deterministic statistics chosen over ML/LLM for auditability with only ~1,480 bars/stock.
+
+
+\textbf{Interface:} FastAPI (src/api/: /health /strategies /universe /run /report/{run\_id}) + Next.js workstation (Profit Mirage, Statutory Tollgate, Overfitting, Ledger tabs) + CLI (pramaan) + Streamlit fallback.
+
+
+\textbf{Feedback loop:} Every run is stored in SQLite trial ledger with run\_id = hash(strategy+params+universe+dates+cost\_version). Sweep results feed DSR cross-trial variance; user reads Honesty Report and revises strategy -- human-in-the-loop before any real deployment. No live trading, ever.
+
 
 Diagram: see diagrams/architecture.png. Components are the real repo directories (src/data, src/engine+src/analytics+src/strategies, src/api+frontend, experiments/).
 
-Conclusion
 
+\begin{figure}[h]\centering\includegraphics[width=0.95\textwidth]{diagrams/architecture.png}\caption{Draw conceptual AI system architecture showing Data, Model, Interface, and}\end{figure}
+
+\vspace{2cm}
+\hrulefill\ (observation space)\newpage
+
+\subsection*{L. Conclusion}
 The four-component view maps cleanly: Data (manifest-pinned NSE bars), Model (analytical engine+DSR/CPCV), Interface (API+web), Feedback (trial ledger->revised strategy), with the human explicitly in the loop.
 
-Quiz answers
 
-Main components: Data, Model, Interface, Feedback loop. Data quality caps model honesty. Interface is where trust is won/lost. Feedback loop turns user trials into better decisions. Human-in-the-loop = human reviews/approves consequential AI output.
-
-References
-
-- GTU AIPD syllabus DI05016021 (Units above)
-
-- /home/legion/projects/Quantlab repo artefacts cited per section (README, ARCHITECTURE.md, experiments/, privacy-policy.md) -- see EVIDENCE\_MAP.md
+\subsection*{M. Practical related Quiz.}
+- What are the main components of an AI system? - Why is data important in AI systems? - What is the role of the interface in an AI product? - What is a feedback loop? - What is a human-in-the-loop system?
 
 
-\begin{figure}[h]\centering\includegraphics[width=0.95\textwidth]{diagrams/architecture.png}\caption{Practical 2: Draw conceptual AI system architecture showing Data, Model, Interface, and Feedback Loop}\end{figure}
+\subsection*{N. References / Suggestions}
+- https://www.figma.com - https://www.canva.com - https://app.diagrams.net
 
-\section*{Practical 3: Identify and describe Data components, classify data types, and identify risks}
-\addcontentsline{toc}{section}{Practical 3: Identify and describe Data components, classify data types, and identify risks}
-Data inventory
 
-Numerical: OHLCV bars, cost-profile rates, returns. Text/categorical: symbol, sector, strategy names/params. User-profile data: none collected (no accounts, no PII -- local-first SQLite). Generated: equity curves, trade ledger, metrics, sweep results (CSV/JSON in experiments/).
+\textbf{Pramaan evidence:} see EVIDENCE\_MAP.md (experiments/, src/api/, cost\_profiles/, privacy-policy.md).
 
-Classification (personal/sensitive)
 
-All market data is non-personal public data. No personal or sensitive data (DPDP categories) enters the system -- the strongest privacy posture available, stated in privacy-policy.md.
+\subsection*{O. Assessment-Rubrics}
+\begin{longtable}{p{3.2cm}p{1.6cm}p{3.4cm}p{3.4cm}p{3.2cm}p{1.2cm}}
+\toprule Criteria & Weightage & Good (5-4) & Satisfactory (3-2) & Need Improvement (1-0) & Marks\\\midrule
+\endfirsthead
+C1: Problem Understanding \& Analysis & 20\% & Clearly understands problem and user requirements & Partial understanding, minor gaps & Limited understanding & \\
+C2: Application of Knowledge \& Skills & 20\% & Correctly applies concepts, methods, tools & Partially applies, minor errors & Limited/incorrect application & \\
+C3: Quality \& Creativity of Output & 20\% & Complete, accurate, creative, meets all requirements & Partially complete/accurate & Incomplete or does not meet requirements & \\
+C4: Interpretation \& Justification & 20\% & Clearly explains results, justifies decisions & Partial explanation & Unclear/incomplete explanation & \\
+C5: Documentation \& Presentation & 20\% & Well-organised, properly documented & Adequately documented, minor issues & Poorly organised/incomplete & \\
+\bottomrule
+\end{longtable}
+Total Marks: \_\_\_\_\_\_\_\_ \qquad Signature: \_\_\_\_\_\_\_\_\_\_\_\_
 
-Risks
+\newpage
 
-Survivorship bias (only today's liquid 10 used -- disclosed in report §5.5); lookahead bias (mitigated: T+1 fills, embargo in CPCV); stale/wrong cost rates (mitigated: versioned dated profiles, golden-master tests); data snooping (mitigated: DSR/PBO verdict).
+\section*{Practical No.3: Identify and describe Data components, classify data types, and identify risks.}\addcontentsline{toc}{section}{Practical 3}
+Date: ....................\\
 
-Observations
+\subsection*{A. Objective:}
+The objective of this practical is to make students understand the role of data in AI systems, classify different types of data, and identify potential risks associated with data usage.
+
+
+\subsection*{B. Expected Program Outcomes (POs)}
+PO2, PO4, PO6
+
+
+\subsection*{C. Expected Skills to be developed based on competency:}
+- Data identification and classification skill - Risk analysis skill - Analytical reporting skill
+
+
+\subsection*{D. Expected Course Outcomes (Cos)}
+CO1: Describe the fundamental concepts of AI products and AI models. CO5: Explain data privacy concepts, governance principles, and responsible AI practices.
+
+
+\subsection*{E. Practical Outcome (PRo)}
+Identify and describe data components, classify data types, and identify risks.
+
+
+\subsection*{F. Expected Affective domain Outcome (ADos)}
+Develop awareness of responsible data handling and privacy considerations.
+
+
+\subsection*{G. Prerequisite Theory:}
+- Data components in AI systems - Types of AI models and data usage - Data privacy concepts - Personal vs. sensitive data
+
+
+\subsection*{H. Resources/Equipment Required}
+Sr. No. Instrument/Equipment /Components/Trainer kit Specification Quanti ty 1 Laptop/Desktop with Internet Connection Any processor above i3 and any operating system 1 2 Spreadsheet / Documentation Tool MS Excel / Google Sheets / MS Word 1
+
+
+\subsection*{I. Safety and necessary Precautions followed:}
+a. Do not use real personal or sensitive data for analysis. b. Use only sample or hypothetical datasets. c. Store files securely and avoid unauthorized sharing.
+
+
+\subsection*{J. Procedure to be followed/Source code:}
+a. Select the AI product idea from Practical No.1. b. List the data required by the AI product. c. Classify the data into categories such as text, image, audio, numerical, or user profile data. d. Identify whether the data is personal, sensitive, or non-personal. e. Identify possible risks such as privacy leakage, unauthorized access, bias, or incorrect data collection. f. Prepare a table summarizing data components, data types, and associated risks.
+
+
+\subsection*{K. Observations and Calculations/Input-Output (Filled for Pramaan)}
+
+\textbf{Data inventory:} Numerical: OHLCV bars, cost-profile rates, returns. Text/categorical: symbol, sector, strategy names/params. User-profile data: none collected (no accounts, no PII -- local-first SQLite). Generated: equity curves, trade ledger, metrics, sweep results (CSV/JSON in experiments/).
+
+
+\textbf{Classification (personal/sensitive):} All market data is non-personal public data. No personal or sensitive data (DPDP categories) enters the system -- the strongest privacy posture available, stated in privacy-policy.md.
+
+
+\textbf{Risks:} Survivorship bias (only today's liquid 10 used -- disclosed in report §5.5); lookahead bias (mitigated: T+1 fills, embargo in CPCV); stale/wrong cost rates (mitigated: versioned dated profiles, golden-master tests); data snooping (mitigated: DSR/PBO verdict).
+
 
 Table in lab file: component | type | personal? | risk | mitigation. Manifest SHA-256 verifies committed CSVs byte-for-byte before use.
 
-Conclusion
 
+\vspace{2cm}
+\hrulefill\ (observation space)\newpage
+
+\subsection*{L. Conclusion}
 Classification exposed that Pramaan's data risk is statistical (bias/overfitting), not privacy -- a direct consequence of collecting no personal data.
 
-Quiz answers
 
-Personal data identifies a person; sensitive data (health, biometrics, financial credentials) needs extra protection under DPDP. Types here: numerical, textual, categorical. Classification drives handling rules.
-
-References
-
-- GTU AIPD syllabus DI05016021 (Units above)
-
-- /home/legion/projects/Quantlab repo artefacts cited per section (README, ARCHITECTURE.md, experiments/, privacy-policy.md) -- see EVIDENCE\_MAP.md
+\subsection*{M. Practical related Quiz.}
+- What is personal data? - What is sensitive data? - Name any three types of data used in AI systems. - What are common risks associated with AI data? - Why is data classification important?
 
 
-\section*{Practical 4: Develop User Persona, Empathy Map, and Customer Journey Map}
-\addcontentsline{toc}{section}{Practical 4: Develop User Persona, Empathy Map, and Customer Journey Map}
-User Persona (fictional)
+\subsection*{N. References / Suggestions}
+- https://colab.research.google.com - https://www.notion.so - Indian data protection and privacy awareness materials
 
-Priya Shah, 28, salaried, Pune. Invests Rs. 15k/month SIP, watches finfluencer reels. Goal: test a 'secret SMA strategy' before putting savings in. Frustration: every YouTube backtest shows 40\% returns, none show costs. Tech: phone-first, laptop at weekend, low quant maths.
 
-Empathy Map
+\textbf{Pramaan evidence:} see EVIDENCE\_MAP.md (experiments/, src/api/, cost\_profiles/, privacy-policy.md).
 
-Says: 'This strategy made 3x!' Thinks: 'Can I trust this?' Does: screenshots strategy, asks friends, nearly transfers money. Feels: excitement + fear of looking foolish/losing savings.
 
-Customer Journey
+\subsection*{O. Assessment-Rubrics}
+\begin{longtable}{p{3.2cm}p{1.6cm}p{3.4cm}p{3.4cm}p{3.2cm}p{1.2cm}}
+\toprule Criteria & Weightage & Good (5-4) & Satisfactory (3-2) & Need Improvement (1-0) & Marks\\\midrule
+\endfirsthead
+C1: Problem Understanding \& Analysis & 20\% & Clearly understands problem and user requirements & Partial understanding, minor gaps & Limited understanding & \\
+C2: Application of Knowledge \& Skills & 20\% & Correctly applies concepts, methods, tools & Partially applies, minor errors & Limited/incorrect application & \\
+C3: Quality \& Creativity of Output & 20\% & Complete, accurate, creative, meets all requirements & Partially complete/accurate & Incomplete or does not meet requirements & \\
+C4: Interpretation \& Justification & 20\% & Clearly explains results, justifies decisions & Partial explanation & Unclear/incomplete explanation & \\
+C5: Documentation \& Presentation & 20\% & Well-organised, properly documented & Adequately documented, minor issues & Poorly organised/incomplete & \\
+\bottomrule
+\end{longtable}
+Total Marks: \_\_\_\_\_\_\_\_ \qquad Signature: \_\_\_\_\_\_\_\_\_\_\_\_
 
-Discover reel -> finds Pramaan landing -> runs strategy -> Profit Mirage shows gross vs net (cost drag Rs. 12,995 example) -> Statutory Tollgate itemises Rs.  charges -> PBO 60\% verdict: 'likely overfit' -> exports Honesty Report -> decides to paper-trade three months. Pain points: first-run confusion (mitigated: presets + primer banner), jargon (mitigated: tooltips/plain language).
+\newpage
 
-Observations
+\section*{Practical No.4: Develop User Persona, Empathy Map, and Customer Journey Map}\addcontentsline{toc}{section}{Practical 4}
+Date: ....................\\
+
+\subsection*{A. Objective:}
+The objective of this practical is to make students understand design thinking techniques for analyzing user needs and designing user-centric AI solutions.
+
+
+\subsection*{B. Expected Program Outcomes (POs)}
+PO2, PO3, PO8
+
+
+\subsection*{C. Expected Skills to be developed based on competency:}
+- User research and analysis skill - Design thinking skill - Customer journey mapping skill - Collaboration and communication skill
+
+
+\subsection*{D. Expected Course Outcomes (Cos)}
+CO2: Use design thinking principles to develop user-centric AI solutions.
+
+
+\subsection*{E. Practical Outcome (PRo)}
+Develop User Persona, Empathy Map, and Customer Journey Map
+
+
+\subsection*{F. Expected Affective domain Outcome (ADos)}
+Demonstrate empathy and collaborative thinking while analyzing user needs.
+
+
+\subsection*{G. Prerequisite Theory:}
+- Design Thinking process - Empathy Mapping - User Persona Development - Customer Journey Mapping
+
+
+\subsection*{H. Resources/Equipment Required}
+Sr. No. Instrument/Equipment /Components/Trainer kit Specification Quanti ty 1 Laptop/Desktop with Internet Connection Any processor above i3 and any operating system 1 2 Collaboration / Design Tool Figma / FigJam / Miro / Canva 1
+
+
+\subsection*{I. Safety and necessary Precautions followed:}
+a. Use collaborative tools responsibly. b. Do not include real personal information in personas. c. Maintain respectful communication during group activities.
+
+
+\subsection*{J. Procedure to be followed/Source code:}
+a. Select the target users identified in Practical No.1. b. Create a User Persona including age, occupation, goals, challenges, and technology usage. c. Prepare an Empathy Map covering what the user says, thinks, does, and feels. d. Identify the stages of interaction with the proposed AI product. e. Draw a Customer Journey Map showing user actions, pain points, and opportunities for improvement. f. Summarize how the AI product can improve the user experience.
+
+
+\subsection*{K. Observations and Calculations/Input-Output (Filled for Pramaan)}
+
+\textbf{User Persona (fictional):} Priya Shah, 28, salaried, Pune. Invests Rs. 15k/month SIP, watches finfluencer reels. Goal: test a 'secret SMA strategy' before putting savings in. Frustration: every YouTube backtest shows 40\% returns, none show costs. Tech: phone-first, laptop at weekend, low quant maths.
+
+
+\textbf{Empathy Map:} Says: 'This strategy made 3x!' Thinks: 'Can I trust this?' Does: screenshots strategy, asks friends, nearly transfers money. Feels: excitement + fear of looking foolish/losing savings.
+
+
+\textbf{Customer Journey:} Discover reel -> finds Pramaan landing -> runs strategy -> Profit Mirage shows gross vs net (cost drag Rs. 12,995 example) -> Statutory Tollgate itemises Rs.  charges -> PBO 60\% verdict: 'likely overfit' -> exports Honesty Report -> decides to paper-trade three months. Pain points: first-run confusion (mitigated: presets + primer banner), jargon (mitigated: tooltips/plain language).
+
 
 Journey diagram: diagrams/journey.png. Every pain point maps to an existing UI feature (examiner presets, Methodology modal, Hindi-plain tooltips).
 
-Conclusion
 
+\begin{figure}[h]\centering\includegraphics[width=0.95\textwidth]{diagrams/journey.png}\caption{Develop User Persona, Empathy Map, and Customer Journey Map}\end{figure}
+
+\vspace{2cm}
+\hrulefill\ (observation space)\newpage
+
+\subsection*{L. Conclusion}
 Design-thinking artefacts turned 'retail investor' from a slogan into a testable journey; the PBO verdict is the product's trust moment.
 
-Quiz answers
 
-Persona = archetypal fictional user. Empathy map = says/thinks/does/feels. Journey map = stages+actions+pain points+opportunities. Pain point = friction causing drop-off.
-
-References
-
-- GTU AIPD syllabus DI05016021 (Units above)
-
-- /home/legion/projects/Quantlab repo artefacts cited per section (README, ARCHITECTURE.md, experiments/, privacy-policy.md) -- see EVIDENCE\_MAP.md
+\subsection*{M. Practical related Quiz.}
+- What is a User Persona? - What is the purpose of an Empathy Map? - What is a Customer Journey Map? - Why is empathy important in AI product design? - What are pain points in a customer journey?
 
 
-\begin{figure}[h]\centering\includegraphics[width=0.95\textwidth]{diagrams/journey.png}\caption{Practical 4: Develop User Persona, Empathy Map, and Customer Journey Map}\end{figure}
+\subsection*{N. References / Suggestions}
+- https://www.figma.com - https://www.canva.com - https://www.miro.com
 
-\section*{Practical 5: Design AI interaction flow and basic UI wireframe}
-\addcontentsline{toc}{section}{Practical 5: Design AI interaction flow and basic UI wireframe}
-Interaction flow
 
-Landing -> Configure (strategy combobox, hyperparameter sliders, capital Rs.  pills, universe chips, broker profile) -> Run (async job, progress stepper) -> Results: Profit Mirage (gross vs net) -> Statutory Tollgate (per-component waterfall) -> Overfitting (DSR + CPCV/PBO badge) -> Execution Ledger -> Export Honesty Report (printable HTML). Error state: structured {error:{code,message}} -- never a silent wrong answer.
+\textbf{Pramaan evidence:} see EVIDENCE\_MAP.md (experiments/, src/api/, cost\_profiles/, privacy-policy.md).
 
-Wireframes
 
-diagrams/wireframe.png: Screen 1 = Configure (left rail) + Profit Mirage chart; Screen 2 = AI/verdict response (DSR/PBO traffic-light + Honesty Report button). Redrawn from shipped UI screenshots (report §3.7), labelled low-fidelity.
+\subsection*{O. Assessment-Rubrics}
+\begin{longtable}{p{3.2cm}p{1.6cm}p{3.4cm}p{3.4cm}p{3.2cm}p{1.2cm}}
+\toprule Criteria & Weightage & Good (5-4) & Satisfactory (3-2) & Need Improvement (1-0) & Marks\\\midrule
+\endfirsthead
+C1: Problem Understanding \& Analysis & 20\% & Clearly understands problem and user requirements & Partial understanding, minor gaps & Limited understanding & \\
+C2: Application of Knowledge \& Skills & 20\% & Correctly applies concepts, methods, tools & Partially applies, minor errors & Limited/incorrect application & \\
+C3: Quality \& Creativity of Output & 20\% & Complete, accurate, creative, meets all requirements & Partially complete/accurate & Incomplete or does not meet requirements & \\
+C4: Interpretation \& Justification & 20\% & Clearly explains results, justifies decisions & Partial explanation & Unclear/incomplete explanation & \\
+C5: Documentation \& Presentation & 20\% & Well-organised, properly documented & Adequately documented, minor issues & Poorly organised/incomplete & \\
+\bottomrule
+\end{longtable}
+Total Marks: \_\_\_\_\_\_\_\_ \qquad Signature: \_\_\_\_\_\_\_\_\_\_\_\_
 
-UX for AI systems (Unit 2.6/2.7)
+\newpage
 
-Explainability: every number shows its cost component/params (XAI-lite). Uncertainty honesty: PBO shown with CI, red verdict when DSR low. Human-AI: AI (engine) computes, human decides -- no auto-trading button exists.
+\section*{Practical No.5: Design AI Interaction Flow and Basic UI Wireframe.}\addcontentsline{toc}{section}{Practical 5}
+Date: ....................\\
 
-Observations
+\subsection*{A. Objective:}
+The objective of this practical is to make students understand AI interaction design and create a basic UI wireframe for an AI product interface.
+
+
+\subsection*{B. Expected Program Outcomes (POs)}
+PO3, PO5, PO9
+
+
+\subsection*{C. Expected Skills to be developed based on competency:}
+- UI/UX design skill - Interaction flow design skill - Wireframe preparation skill - Visual communication skill
+
+
+\subsection*{D. Expected Course Outcomes (Cos)}
+CO2: Use design thinking principles to develop user-centric AI solutions.
+
+
+\subsection*{E. Practical Outcome (PRo)}
+Design AI interaction flow and basic UI wireframe.
+
+
+\subsection*{F. Expected Affective domain Outcome (ADos)}
+Develop attention to usability and user experience while designing AI interfaces.
+
+
+\subsection*{G. Prerequisite Theory:}
+- UX principles for AI systems - Human-AI interaction design - Explainable AI (conceptual overview) - Basic UI mock-up design
+
+
+\subsection*{H. Resources/Equipment Required}
+Sr. No. Instrument/Equipment /Components/Trainer kit Specification Quanti ty 1 Laptop/Desktop with Internet Connection Any processor above i3 and any operating system 1 2 UI Design Tool Figma / Canva / Framer 1
+
+
+\subsection*{I. Safety and necessary Precautions followed:}
+a. Use licensed or authorized design tools. b. Save design files regularly. c. Avoid using copyrighted UI assets without permission.
+
+
+\subsection*{J. Procedure to be followed/Source code:}
+a. Select the AI product idea from Practical No.1. b. Identify the main user tasks to be performed using the AI product. c. Draw an interaction flow showing the sequence of user actions and AI responses. d. Identify the main screens required for the application. e. Create a low-fidelity wireframe for at least two screens (e.g., Home screen and AI Response screen). f. Add labels for buttons, input fields, and AI output areas. g. Prepare a brief explanation of the interaction flow and wireframe design decisions.
+
+
+\subsection*{K. Observations and Calculations/Input-Output (Filled for Pramaan)}
+
+\textbf{Interaction flow:} Landing -> Configure (strategy combobox, hyperparameter sliders, capital Rs.  pills, universe chips, broker profile) -> Run (async job, progress stepper) -> Results: Profit Mirage (gross vs net) -> Statutory Tollgate (per-component waterfall) -> Overfitting (DSR + CPCV/PBO badge) -> Execution Ledger -> Export Honesty Report (printable HTML). Error state: structured {error:{code,message}} -- never a silent wrong answer.
+
+
+\textbf{Wireframes:} diagrams/wireframe.png: Screen 1 = Configure (left rail) + Profit Mirage chart; Screen 2 = AI/verdict response (DSR/PBO traffic-light + Honesty Report button). Redrawn from shipped UI screenshots (report §3.7), labelled low-fidelity.
+
+
+\textbf{UX for AI systems (Unit 2.6/2.7):} Explainability: every number shows its cost component/params (XAI-lite). Uncertainty honesty: PBO shown with CI, red verdict when DSR low. Human-AI: AI (engine) computes, human decides -- no auto-trading button exists.
+
 
 Flow verified live: API /run returns equity curve, cost breakdown, DSR, PBO in one response; UI build 6/6 static pages.
 
-Conclusion
 
+\begin{figure}[h]\centering\includegraphics[width=0.95\textwidth]{diagrams/wireframe.png}\caption{Design AI Interaction Flow and Basic UI Wireframe.}\end{figure}
+
+\vspace{2cm}
+\hrulefill\ (observation space)\newpage
+
+\subsection*{L. Conclusion}
 Wireframe-first design kept the trust-critical verdict (not the chart) as the screen's focal point.
 
-Quiz answers
 
-Interaction flow = sequence of user actions + system responses. Wireframe = low-fi layout sketch. Low-fi = boxes/labels; high-fi = near-final visuals.
-
-References
-
-- GTU AIPD syllabus DI05016021 (Units above)
-
-- /home/legion/projects/Quantlab repo artefacts cited per section (README, ARCHITECTURE.md, experiments/, privacy-policy.md) -- see EVIDENCE\_MAP.md
+\subsection*{M. Practical related Quiz.}
+- What is an interaction flow? - What is a wireframe? - Why is UX important in AI systems? - What is the difference between a low-fidelity and high-fidelity design? - What is human-AI interaction design?
 
 
-\begin{figure}[h]\centering\includegraphics[width=0.95\textwidth]{diagrams/wireframe.png}\caption{Practical 5: Design AI interaction flow and basic UI wireframe}\end{figure}
+\subsection*{N. References / Suggestions}
+- https://www.figma.com - https://www.canva.com - https://www.framer.com
 
-\section*{Practical 6: Define Minimum Viable Product (MVP) features and prepare feature prioritization matrix}
-\addcontentsline{toc}{section}{Practical 6: Define Minimum Viable Product (MVP) features and prepare feature prioritization matrix}
-MVP (as actually shipped)
 
-Engine + CLI + Streamlit fallback + real-data experiment artifacts + GTU report. Validated value: a user can run an honest backtest offline and see cost drag + overfitting verdict.
+\textbf{Pramaan evidence:} see EVIDENCE\_MAP.md (experiments/, src/api/, cost\_profiles/, privacy-policy.md).
 
-Prioritization matrix (MoSCoW)
 
-Must: T+1 engine, cost model, metrics, tests, experiment log. Should: FastAPI wrapper, web UI Profit Mirage, run history. Could: Tauri desktop, landing page, .deb packaging. Won't (this release): live trading, mobile app, GenAI explainer, cloud sync -- each cut at a dated gate (G0--G5, .agent/02\_plan.md) rather than at submission.
+\subsection*{O. Assessment-Rubrics}
+\begin{longtable}{p{3.2cm}p{1.6cm}p{3.4cm}p{3.4cm}p{3.2cm}p{1.2cm}}
+\toprule Criteria & Weightage & Good (5-4) & Satisfactory (3-2) & Need Improvement (1-0) & Marks\\\midrule
+\endfirsthead
+C1: Problem Understanding \& Analysis & 20\% & Clearly understands problem and user requirements & Partial understanding, minor gaps & Limited understanding & \\
+C2: Application of Knowledge \& Skills & 20\% & Correctly applies concepts, methods, tools & Partially applies, minor errors & Limited/incorrect application & \\
+C3: Quality \& Creativity of Output & 20\% & Complete, accurate, creative, meets all requirements & Partially complete/accurate & Incomplete or does not meet requirements & \\
+C4: Interpretation \& Justification & 20\% & Clearly explains results, justifies decisions & Partial explanation & Unclear/incomplete explanation & \\
+C5: Documentation \& Presentation & 20\% & Well-organised, properly documented & Adequately documented, minor issues & Poorly organised/incomplete & \\
+\bottomrule
+\end{longtable}
+Total Marks: \_\_\_\_\_\_\_\_ \qquad Signature: \_\_\_\_\_\_\_\_\_\_\_\_
 
-Justification
+\newpage
 
-MoPS: Must-haves carry the thesis (honesty); Could-haves are delivery vehicles and were explicitly sacrificial if the academic deadline threatened (AGENTS.md rule 2).
+\section*{Practical No.6: Define Minimum Viable Product (MVP) Features and Prepare Feature}\addcontentsline{toc}{section}{Practical 6}
+Date: ....................\\
 
-Observations
+\subsection*{A. Objective:}
+The objective of this practical is to make students understand the concept of Minimum Viable Product (MVP) and apply feature prioritization techniques for AI product planning.
+
+
+\subsection*{B. Expected Program Outcomes (POs)}
+PO3, PO5, PO10
+
+
+\subsection*{C. Expected Skills to be developed based on competency:}
+- Product planning skill - Feature analysis and prioritization skill - Decision-making skill - Technical documentation skill
+
+
+\subsection*{D. Expected Course Outcomes (Cos)}
+CO3: Utilize concepts of AI product lifecycle, feature prioritization, and business models to outline AI product strategies.
+
+
+\subsection*{E. Practical Outcome (PRo)}
+Define Minimum Viable Product (MVP) features and prepare feature prioritization matrix.
+
+
+\subsection*{F. Expected Affective domain Outcome (ADos)}
+Develop analytical and management-oriented thinking while planning AI product features.
+
+
+\subsection*{G. Prerequisite Theory:}
+- Product lifecycle management - Minimum Viable Product (MVP) - Feature prioritization - Cost awareness in AI products - Basic AI evaluation methods
+
+
+\subsection*{H. Resources/Equipment Required}
+Sr. No. Instrument/Equipment /Components/Trainer kit Specification Quanti ty 1 Laptop/Desktop with Internet Connection Any processor above i3 and any operating system 1 2 Spreadsheet / Collaboration Tool MS Excel / Google Sheets / Notion
+
+
+\subsection*{I. Safety and necessary Precautions followed:}
+a. Use authorized productivity and collaboration tools. b. Maintain version control of planning documents. c. Avoid sharing project files without permission.
+
+
+\subsection*{J. Procedure to be followed/Source code:}
+a. Select the AI product idea from Practical No.1. b. List all possible features of the proposed product. c. Identify the minimum features required to deliver basic value to users. d. Categorize features as Must Have, Should Have, Could Have, or Future Feature. e. Prepare a feature prioritization matrix considering user value, implementation effort, and business impact. f. Define the final MVP feature set. g. Write a short justification for including or excluding each feature from the MVP.
+
+
+\subsection*{K. Observations and Calculations/Input-Output (Filled for Pramaan)}
+
+\textbf{MVP (as actually shipped):} Engine + CLI + Streamlit fallback + real-data experiment artifacts + GTU report. Validated value: a user can run an honest backtest offline and see cost drag + overfitting verdict.
+
+
+\textbf{Prioritization matrix (MoSCoW):} Must: T+1 engine, cost model, metrics, tests, experiment log. Should: FastAPI wrapper, web UI Profit Mirage, run history. Could: Tauri desktop, landing page, .deb packaging. Won't (this release): live trading, mobile app, GenAI explainer, cloud sync -- each cut at a dated gate (G0--G5, .agent/02\_plan.md) rather than at submission.
+
+
+\textbf{Justification:} MoPS: Must-haves carry the thesis (honesty); Could-haves are delivery vehicles and were explicitly sacrificial if the academic deadline threatened (AGENTS.md rule 2).
+
 
 Matrix table in lab file with User Value / Effort / Business Impact scores 1--5.
 
-Conclusion
 
+\vspace{2cm}
+\hrulefill\ (observation space)\newpage
+
+\subsection*{L. Conclusion}
 MVP discipline is why a solo+pair student team shipped a verified product: scope cuts happened at gates, never at the deadline.
 
-Quiz answers
 
-MVP = smallest feature set delivering core value to learn from real users. Prioritization weighs value vs effort vs risk.
-
-References
-
-- GTU AIPD syllabus DI05016021 (Units above)
-
-- /home/legion/projects/Quantlab repo artefacts cited per section (README, ARCHITECTURE.md, experiments/, privacy-policy.md) -- see EVIDENCE\_MAP.md
+\subsection*{M. Practical related Quiz.}
+- What is an MVP? - Why is feature prioritization important? - What is the difference between a core feature and a future feature? - What factors are considered in a prioritization matrix? - How does an MVP help reduce product development risk?
 
 
-\section*{Practical 7: Develop Business Model Canvas and identify AI monetization strategy}
-\addcontentsline{toc}{section}{Practical 7: Develop Business Model Canvas and identify AI monetization strategy}
-BMC (9 blocks)
+\subsection*{N. References / Suggestions}
+- https://www.notion.so - https://www.canva.com
 
-Customer segments: retail investors, students/academics, small research firms. Value proposition: the only India-native backtester that shows you when your strategy is fooling you. Channels: GitHub (Apache-2.0 OSS), landing page, colleges. Customer relationships: self-serve + docs/community. Revenue: Free OSS core -> Pro subscription (hosted replay, saved trials, GenAI explainer credits), API/data add-ons BYOK. Key resources: engine, cost profiles, dataset, brand trust. Key activities: cost-rate updates each budget/regulatory change, content. Key partners: brokers' public rate cards, data vendors (future). Cost structure: hosting, data licences, support time -- near-zero marginal compute.
 
-Monetization choice
+\textbf{Pramaan evidence:} see EVIDENCE\_MAP.md (experiments/, src/api/, cost\_profiles/, privacy-policy.md).
 
-Subscription SaaS (Unit 3.4) chosen over pure API metering: retail users buy trust/outcomes, not tokens; token metering is internal cost control for the future explainer (Practical 8).
 
-Observations
+\subsection*{O. Assessment-Rubrics}
+\begin{longtable}{p{3.2cm}p{1.6cm}p{3.4cm}p{3.4cm}p{3.2cm}p{1.2cm}}
+\toprule Criteria & Weightage & Good (5-4) & Satisfactory (3-2) & Need Improvement (1-0) & Marks\\\midrule
+\endfirsthead
+C1: Problem Understanding \& Analysis & 20\% & Clearly understands problem and user requirements & Partial understanding, minor gaps & Limited understanding & \\
+C2: Application of Knowledge \& Skills & 20\% & Correctly applies concepts, methods, tools & Partially applies, minor errors & Limited/incorrect application & \\
+C3: Quality \& Creativity of Output & 20\% & Complete, accurate, creative, meets all requirements & Partially complete/accurate & Incomplete or does not meet requirements & \\
+C4: Interpretation \& Justification & 20\% & Clearly explains results, justifies decisions & Partial explanation & Unclear/incomplete explanation & \\
+C5: Documentation \& Presentation & 20\% & Well-organised, properly documented & Adequately documented, minor issues & Poorly organised/incomplete & \\
+\bottomrule
+\end{longtable}
+Total Marks: \_\_\_\_\_\_\_\_ \qquad Signature: \_\_\_\_\_\_\_\_\_\_\_\_
+
+\newpage
+
+\section*{Practical No.7: Develop Business Model Canvas and Identify AI Monetization Strategy}\addcontentsline{toc}{section}{Practical 7}
+Date: ....................\\
+
+\subsection*{A. Objective:}
+The objective of this practical is to make students understand the Business Model Canvas (BMC) and identify suitable AI monetization strategies for an AI product.
+
+
+\subsection*{B. Expected Program Outcomes (POs)}
+PO3, PO5, PO10
+
+
+\subsection*{C. Expected Skills to be developed based on competency:}
+- Business analysis skill - Product planning skill - Decision-making skill - Documentation and presentation skill
+
+
+\subsection*{D. Expected Course Outcomes (Cos)}
+CO3: Utilize concepts of AI product lifecycle, feature prioritization, and business models to outline AI product strategies.
+
+
+\subsection*{E. Practical Outcome (PRo)}
+Develop Business Model Canvas and identify AI monetization strategy.
+
+
+\subsection*{F. Expected Affective domain Outcome (ADos)}
+Develop analytical thinking and teamwork while designing AI product business strategies.
+
+
+\subsection*{G. Prerequisite Theory:}
+- Business Model Canvas (BMC) - AI Product Lifecycle - AI Monetization Models - SaaS Business Model - API-based Business Model - Subscription-based Business Model - Value Proposition
+
+
+\subsection*{H. Resources/Equipment Required}
+Sr. No. Instrument/Equipment /Components/Trainer kit Specification Quanti ty 1 Laptop/Desktop with Internet Connection Any processor above i3 and any operating system 1 2 Business Model Canvas Template (Miro/FigJam/Canva/Notion) Online or Offline 1
+
+
+\subsection*{I. Safety and necessary Precautions followed:}
+a. Use only authorized online collaboration tools. b. Save project files periodically. c. Keep business information confidential. d. Use reliable sources for market research.
+
+
+\subsection*{J. Procedure to be followed/Source code:}
+a. Select the AI product developed in previous practical. b. Identify the customer segments. c. Define the value proposition. d. Identify customer relationships. e. Define channels for product delivery. f. Identify key resources. g. Identify key activities. h. Identify key partners. i. Estimate cost structure. j. Identify possible revenue streams. k. Select an appropriate AI monetization model such as SaaS, Subscription or API-based model. l. Prepare the complete Business Model Canvas. m. Present the Business Model Canvas to the instructor.
+
+
+\subsection*{K. Observations and Calculations/Input-Output (Filled for Pramaan)}
+
+\textbf{BMC (9 blocks):} Customer segments: retail investors, students/academics, small research firms. Value proposition: the only India-native backtester that shows you when your strategy is fooling you. Channels: GitHub (Apache-2.0 OSS), landing page, colleges. Customer relationships: self-serve + docs/community. Revenue: Free OSS core -> Pro subscription (hosted replay, saved trials, GenAI explainer credits), API/data add-ons BYOK. Key resources: engine, cost profiles, dataset, brand trust. Key activities: cost-rate updates each budget/regulatory change, content. Key partners: brokers' public rate cards, data vendors (future). Cost structure: hosting, data licences, support time -- near-zero marginal compute.
+
+
+\textbf{Monetization choice:} Subscription SaaS (Unit 3.4) chosen over pure API metering: retail users buy trust/outcomes, not tokens; token metering is internal cost control for the future explainer (Practical 8).
+
 
 BMC poster redrawn in diagrams/bmc.png from docs/strategy/MONETIZATION\_STRATEGY.md (checked against shipped product; future items labelled as roadmap).
 
-Conclusion
 
+\begin{figure}[h]\centering\includegraphics[width=0.95\textwidth]{diagrams/bmc.png}\caption{Develop Business Model Canvas and Identify AI Monetization Strategy}\end{figure}
+
+\vspace{2cm}
+\hrulefill\ (observation space)\newpage
+
+\subsection*{L. Conclusion}
 The moat is regulatory/statistical honesty that generic global backtesters (and LLMs) don't replicate in India -- monetise the updates and explainer, keep the core free.
 
-Quiz answers
 
-BMC = 9-block one-page business model. SaaS = hosted subscription software. Value proposition = why this product wins for this segment.
-
-References
-
-- GTU AIPD syllabus DI05016021 (Units above)
-
-- /home/legion/projects/Quantlab repo artefacts cited per section (README, ARCHITECTURE.md, experiments/, privacy-policy.md) -- see EVIDENCE\_MAP.md
+\subsection*{M. Practical related Quiz.}
+- What is Business Model Canvas? - Name the nine blocks of Business Model Canvas. - What is SaaS? - What is API monetization? - What are different revenue models for AI products? - Why is Value Proposition important? - What is Customer Segment? - What is Cost Structure?
 
 
-\begin{figure}[h]\centering\includegraphics[width=0.95\textwidth]{diagrams/bmc.png}\caption{Practical 7: Develop Business Model Canvas and identify AI monetization strategy}\end{figure}
+\subsection*{N. References / Suggestions}
+- https://www.strategyzer.com - https://www.canva.com
 
-\section*{Practical 8: Prepare AI integration plan including API usage, cost awareness, and security}
-\addcontentsline{toc}{section}{Practical 8: Prepare AI integration plan including API usage, cost awareness, and security}
-Current integration (real)
 
-FastAPI REST: GET /health /strategies /universe /ready /trials /sweep, POST /run /jobs, GET /report/{run\_id}. Pydantic v2 validation, {error:{code,message,details}} envelope, CORS restricted, SQLite WAL trial ledger. Verified by 73 tests + live curl this term.
+\textbf{Pramaan evidence:} see EVIDENCE\_MAP.md (experiments/, src/api/, cost\_profiles/, privacy-policy.md).
 
-Proposed AI integration (GenAI layer)
 
-Beginner explainer: POST /explain {run\_id} -> LLM reads the run JSON (metrics, cost waterfall, DSR/PBO) -> plain-language summary -> human reviews before display (human-in-the-loop, Unit 1.10/6.2.6). Input validation: only run\_ids owned by the session; output moderation: blocklist guaranteed-return phrases, append disclaimer.
+\subsection*{O. Assessment-Rubrics}
+\begin{longtable}{p{3.2cm}p{1.6cm}p{3.4cm}p{3.4cm}p{3.2cm}p{1.2cm}}
+\toprule Criteria & Weightage & Good (5-4) & Satisfactory (3-2) & Need Improvement (1-0) & Marks\\\midrule
+\endfirsthead
+C1: Problem Understanding \& Analysis & 20\% & Clearly understands problem and user requirements & Partial understanding, minor gaps & Limited understanding & \\
+C2: Application of Knowledge \& Skills & 20\% & Correctly applies concepts, methods, tools & Partially applies, minor errors & Limited/incorrect application & \\
+C3: Quality \& Creativity of Output & 20\% & Complete, accurate, creative, meets all requirements & Partially complete/accurate & Incomplete or does not meet requirements & \\
+C4: Interpretation \& Justification & 20\% & Clearly explains results, justifies decisions & Partial explanation & Unclear/incomplete explanation & \\
+C5: Documentation \& Presentation & 20\% & Well-organised, properly documented & Adequately documented, minor issues & Poorly organised/incomplete & \\
+\bottomrule
+\end{longtable}
+Total Marks: \_\_\_\_\_\_\_\_ \qquad Signature: \_\_\_\_\_\_\_\_\_\_\_\_
 
-Cost awareness (tokens)
+\newpage
 
-Analogue today: every backtest already meters honesty in Rs (round trip Rs 285.38 = 28.54 bps, DP Rs 13.50+GST). For the LLM layer: estimate ~1,500 input tokens/report -> paise-level cost/report; budget-capped, cached by run\_id hash (same run -> same explanation, no recompute).
+\section*{Practical No.8: Prepare AI Integration Plan Including API Usage, Cost Awareness, and}\addcontentsline{toc}{section}{Practical 8}
+Date: ....................\\
 
-Security
+\subsection*{A. Objective:}
+The objective of this practical is to make students understand AI integration concepts, API usage, cost awareness and security considerations while integrating AI services into digital products.
 
-API keys: environment/OS keyring only, never in git, rotate on leak. BYOK model: user's own data-provider key stays local. Input validation + output moderation per Unit 6.2.1/6.2.2. Rate-limit /run and /explain.
 
-Observations
+\subsection*{B. Expected Program Outcomes (POs)}
+PO2, PO5, PO7
+
+
+\subsection*{C. Expected Skills to be developed based on competency:}
+- API planning skill - AI integration skill - Security awareness - Technical documentation skill
+
+
+\subsection*{D. Expected Course Outcomes (Cos)}
+CO3: Utilize concepts of AI product lifecycle, feature prioritization, and business models to outline AI product strategies.
+
+
+\subsection*{E. Practical Outcome (PRo)}
+Prepare AI integration plan including API usage, cost awareness and security.
+
+
+\subsection*{F. Expected Affective domain Outcome (ADos)}
+Develop responsibility towards secure and ethical AI integration.
+
+
+\subsection*{G. Prerequisite Theory:}
+- AI APIs, OpenAI API (Concept Only) , API Key - Token Concept, Cost Awareness - API Security, Secure Authentication - Input Validation, Output Moderation
+
+
+\subsection*{H. Resources/Equipment Required}
+Sr. No. Instrument/Equipment /Components/Trainer kit Specification Quanti ty 1 Laptop/Desktop with Internet Connection Any processor above i3 and any operating system 1 2 OpenAI Playground / Similar AI Platform Web based 1
+
+
+\subsection*{I. Safety and necessary Precautions followed:}
+a. Never share API keys publicly. b. Use strong passwords. c. Use secure internet connection. d. Follow responsible AI usage practices. e. Protect confidential data.
+
+
+\subsection*{J. Procedure to be followed/Source code:}
+a. Select the AI product developed in previous practicals. b. Identify where AI functionality will be integrated. c. List the required API inputs. d. Identify expected API outputs. e. Explain the API request and response flow. f. Estimate token usage and approximate API cost. g. Identify possible security risks. h. Define secure API key handling methods. i. Add input validation and output moderation steps. j. Prepare a complete AI Integration Plan document. k. Present the integration plan.
+
+
+\subsection*{K. Observations and Calculations/Input-Output (Filled for Pramaan)}
+
+\textbf{Current integration (real):} FastAPI REST: GET /health /strategies /universe /ready /trials /sweep, POST /run /jobs, GET /report/{run\_id}. Pydantic v2 validation, {error:{code,message,details}} envelope, CORS restricted, SQLite WAL trial ledger. Verified by 73 tests + live curl this term.
+
+
+\textbf{Proposed AI integration (GenAI layer):} Beginner explainer: POST /explain {run\_id} -> LLM reads the run JSON (metrics, cost waterfall, DSR/PBO) -> plain-language summary -> human reviews before display (human-in-the-loop, Unit 1.10/6.2.6). Input validation: only run\_ids owned by the session; output moderation: blocklist guaranteed-return phrases, append disclaimer.
+
+
+\textbf{Cost awareness (tokens):} Analogue today: every backtest already meters honesty in Rs (round trip Rs 285.38 = 28.54 bps, DP Rs 13.50+GST). For the LLM layer: estimate ~1,500 input tokens/report -> paise-level cost/report; budget-capped, cached by run\_id hash (same run -> same explanation, no recompute).
+
+
+\textbf{Security:} API keys: environment/OS keyring only, never in git, rotate on leak. BYOK model: user's own data-provider key stays local. Input validation + output moderation per Unit 6.2.1/6.2.2. Rate-limit /run and /explain.
+
 
 Sequence: UI->FastAPI->Engine->(optional)->LLM explainer->human approve->user.
 
-Conclusion
 
+\vspace{2cm}
+\hrulefill\ (observation space)\newpage
+
+\subsection*{L. Conclusion}
 Integration is already API-first; the GenAI layer is a thin, metered, human-approved narration over trusted numbers - never a replacement for the engine.
 
-Quiz answers
 
-API = contract between software. API key = secret credential. Token = ~3/4 word unit of LLM billing. Cost awareness prevents surprise bills.
-
-References
-
-- GTU AIPD syllabus DI05016021 (Units above)
-
-- /home/legion/projects/Quantlab repo artefacts cited per section (README, ARCHITECTURE.md, experiments/, privacy-policy.md) -- see EVIDENCE\_MAP.md
+\subsection*{M. Practical related Quiz.}
+- What is an API? - What is an API key? - Why should API keys remain secret? - What is token usage? - Why is cost awareness important? - What is input validation? - What is output moderation? - What are the security risks during AI integration?
 
 
-\section*{Practical 9: Design AI-based social media campaign and generate promotional content}
-\addcontentsline{toc}{section}{Practical 9: Design AI-based social media campaign and generate promotional content}
-Campaign
+\subsection*{N. References / Suggestions}
+- https://platform.openai.com - https://platform.openai.com/docs - https://ai.google.dev/ - https://learn.microsoft.com/azure/ai-services/ - https://huggingface.co/docs/api-inference
 
-Theme: 'Screenshot/Fake backtest se paisa nahi banta -- pehle Pramaan pe test karo.' Audience: retail investors 22--40 on Instagram/LinkedIn/X. Platforms: Instagram (poster+reel), LinkedIn (carousel case study), X (one-liner + chart). Schedule: Mon myth-bust poster, Wed before/after cost-drag chart, Fri 60-sec demo clip.
 
-Generated content (AI-assisted, human-verified)
+\textbf{Pramaan evidence:} see EVIDENCE\_MAP.md (experiments/, src/api/, cost\_profiles/, privacy-policy.md).
 
-Poster copy in diagrams/campaign\_poster.png: 'Your strategy made 94\%? After Indian costs: see the tollgate ->' Caption + hashtags (\#NSEIndia \#Backtesting \#InvestSmart) in campaign/caption\_and\_schedule.md with email draft. AI-generated text was fact-checked against experiments/ numbers; no return is promised anywhere.
 
-Risks (Unit 4.6)
+\subsection*{O. Assessment-Rubrics}
+\begin{longtable}{p{3.2cm}p{1.6cm}p{3.4cm}p{3.4cm}p{3.2cm}p{1.2cm}}
+\toprule Criteria & Weightage & Good (5-4) & Satisfactory (3-2) & Need Improvement (1-0) & Marks\\\midrule
+\endfirsthead
+C1: Problem Understanding \& Analysis & 20\% & Clearly understands problem and user requirements & Partial understanding, minor gaps & Limited understanding & \\
+C2: Application of Knowledge \& Skills & 20\% & Correctly applies concepts, methods, tools & Partially applies, minor errors & Limited/incorrect application & \\
+C3: Quality \& Creativity of Output & 20\% & Complete, accurate, creative, meets all requirements & Partially complete/accurate & Incomplete or does not meet requirements & \\
+C4: Interpretation \& Justification & 20\% & Clearly explains results, justifies decisions & Partial explanation & Unclear/incomplete explanation & \\
+C5: Documentation \& Presentation & 20\% & Well-organised, properly documented & Adequately documented, minor issues & Poorly organised/incomplete & \\
+\bottomrule
+\end{longtable}
+Total Marks: \_\_\_\_\_\_\_\_ \qquad Signature: \_\_\_\_\_\_\_\_\_\_\_\_
 
-Deepfake finfluencers and fake P\&L screenshots are the exact misinformation Pramaan fights; campaign explicitly teaches verification, carries 'not investment advice' disclaimer, uses no virtual influencer, discloses AI-generated visuals.
+\newpage
 
-Observations
+\section*{Practical No.9: Design AI-Based Social Media Campaign and Generate Promotional}\addcontentsline{toc}{section}{Practical 9}
+Date: ....................\\
+
+\subsection*{A. Objective}
+The objective of this practical is to make students understand how Artificial Intelligence can be used for creating social media campaigns, generating promotional content, and improving digital customer engagement.
+
+
+\subsection*{B. Expected Program Outcomes (POs)}
+PO3, PO5, PO9
+
+
+\subsection*{C. Expected Skills to be developed based on competency:}
+- AI content creation skill - Digital marketing skill - Creative thinking skill - Communication and presentation skill
+
+
+\subsection*{D. Expected Course Outcomes (Cos)}
+CO4: Discuss the applications of AI in social media, content creation, and recommendation systems along with associated risks.
+
+
+\subsection*{E. Practical Outcome (PRo)}
+Design AI-based social media campaign and generate promotional content.
+
+
+\subsection*{F. Expected Affective domain Outcome (ADos)}
+Develop creativity and responsible use of AI while designing promotional content.
+
+
+\subsection*{G. Prerequisite Theory:}
+- AI in Social Media - AI Content Generation - AI Recommendation Systems - AI Chatbots - AI-driven Advertisement - AI Avatars and Virtual Influencers - Canva AI / ChatGPT / Gamma AI
+
+
+\subsection*{H. Resources/Equipment Required}
+Sr. No. Instrument/Equipment /Components/Trainer kit Specification Quanti ty 1 Laptop / Desktop with Internet Connection Any processor above i3 and any operating system 1 2 AI Content Generation Tool (e.g., ChatGPT, Google Gemini, Microsoft Copilot), Graphic Design Tool (e.g., Canva, Adobe Express, Microsoft Designer) Web based 1
+
+
+\subsection*{I. Safety and necessary Precautions followed:}
+a. Avoid generating misleading or false promotional content. b. Respect copyright while using AI-generated images. c. Verify AI-generated information before publishing. d. Use AI responsibly and ethically. e. Do not upload confidential information to AI platforms.
+
+
+\subsection*{J. Procedure to be followed/Source code:}
+a. Select the AI product developed in previous practicals. b. Identify the target audience. c. Select suitable social media platforms (Instagram, LinkedIn, Facebook, X, etc.). d. Generate promotional text using AI tools. e. Design promotional poster/banner using Canva AI or similar tools. f. Generate product tagline and hashtags. g. Prepare one promotional email and one social media post. h. Design a simple campaign schedule. i. Present the campaign to the instructor.
+
+
+\subsection*{K. Observations and Calculations/Input-Output (Filled for Pramaan)}
+
+\textbf{Campaign:} Theme: 'Screenshot/Fake backtest se paisa nahi banta -- pehle Pramaan pe test karo.' Audience: retail investors 22--40 on Instagram/LinkedIn/X. Platforms: Instagram (poster+reel), LinkedIn (carousel case study), X (one-liner + chart). Schedule: Mon myth-bust poster, Wed before/after cost-drag chart, Fri 60-sec demo clip.
+
+
+\textbf{Generated content (AI-assisted, human-verified):} Poster copy in diagrams/campaign\_poster.png: 'Your strategy made 94\%? After Indian costs: see the tollgate ->' Caption + hashtags (\#NSEIndia \#Backtesting \#InvestSmart) in campaign/caption\_and\_schedule.md with email draft. AI-generated text was fact-checked against experiments/ numbers; no return is promised anywhere.
+
+
+\textbf{Risks (Unit 4.6):} Deepfake finfluencers and fake P\&L screenshots are the exact misinformation Pramaan fights; campaign explicitly teaches verification, carries 'not investment advice' disclaimer, uses no virtual influencer, discloses AI-generated visuals.
+
 
 Assets produced with Canva-style layout (poster PNG) + LLM-drafted copy, human-edited. Reach goal stated as learning outcome, not vanity metric.
 
-Conclusion
 
+\begin{figure}[h]\centering\includegraphics[width=0.95\textwidth]{campaign/campaign_poster.png}\caption{Design AI-Based Social Media Campaign and Generate Promotional}\end{figure}
+
+\vspace{2cm}
+\hrulefill\ (observation space)\newpage
+
+\subsection*{L. Conclusion}
 The campaign sells scepticism, which is on-brand and responsible -- unusual for fintech marketing, and defensible in viva.
 
-Quiz answers
 
-Recommendation systems rank content per user. AI ads target by inferred interest. Verification matters because GenAI content is fluent even when wrong.
-
-References
-
-- GTU AIPD syllabus DI05016021 (Units above)
-
-- /home/legion/projects/Quantlab repo artefacts cited per section (README, ARCHITECTURE.md, experiments/, privacy-policy.md) -- see EVIDENCE\_MAP.md
+\subsection*{M. Practical related Quiz.}
+- What is AI content generation? - Name two AI tools used for content creation. - What is AI-driven advertisement? - What is a recommendation system? - What is the purpose of hashtags? - Why should AI-generated content be verified? - What is a virtual influencer? - How can AI improve digital marketing?
 
 
-\begin{figure}[h]\centering\includegraphics[width=0.95\textwidth]{campaign/campaign_poster.png}\caption{Practical 9: Design AI-based social media campaign and generate promotional content}\end{figure}
+\subsection*{N. References / Suggestions}
+- https://www.canva.com/designschool/ - https://www.canva.com/magic/ - https://designer.microsoft.com/ - https://learndigital.withgoogle.com/digitalgarage
 
-\section*{Practical 10: Develop prototype using no-code tools and prepare demo video (2--3 minutes)}
-\addcontentsline{toc}{section}{Practical 10: Develop prototype using no-code tools and prepare demo video (2--3 minutes)}
-Prototype (honest statement)
 
-Pramaan itself is coded software; for this practical the prototype artefact is (a) the clickable Figma-style wireframe from Practical 5 (diagrams/wireframe.png, screens linked by flow arrows) and (b) the live GitHub Pages landing deployed camera-ready. The demo video screen-records the real product (stronger than a mock).
+\textbf{Pramaan evidence:} see EVIDENCE\_MAP.md (experiments/, src/api/, cost\_profiles/, privacy-policy.md).
 
-Demo video storyboard
 
-0:00 hook 'Why most backtests lie' -> 0:30 landing/one-liner -> 1:00 configure SMA(20,50), Rs. 1,00,000 -> 1:30 Profit Mirage: costs ON vs OFF gap -> 2:00 Statutory Tollgate waterfall -> 2:20 PBO 60\% traffic-light verdict -> 2:45 export/print Honesty Report -> close 'Prove your edge before you deploy a rupee.' Full storyboard: practicals/code/ equivalent table in lab file.
+\subsection*{O. Assessment-Rubrics}
+\begin{longtable}{p{3.2cm}p{1.6cm}p{3.4cm}p{3.4cm}p{3.2cm}p{1.2cm}}
+\toprule Criteria & Weightage & Good (5-4) & Satisfactory (3-2) & Need Improvement (1-0) & Marks\\\midrule
+\endfirsthead
+C1: Problem Understanding \& Analysis & 20\% & Clearly understands problem and user requirements & Partial understanding, minor gaps & Limited understanding & \\
+C2: Application of Knowledge \& Skills & 20\% & Correctly applies concepts, methods, tools & Partially applies, minor errors & Limited/incorrect application & \\
+C3: Quality \& Creativity of Output & 20\% & Complete, accurate, creative, meets all requirements & Partially complete/accurate & Incomplete or does not meet requirements & \\
+C4: Interpretation \& Justification & 20\% & Clearly explains results, justifies decisions & Partial explanation & Unclear/incomplete explanation & \\
+C5: Documentation \& Presentation & 20\% & Well-organised, properly documented & Adequately documented, minor issues & Poorly organised/incomplete & \\
+\bottomrule
+\end{longtable}
+Total Marks: \_\_\_\_\_\_\_\_ \qquad Signature: \_\_\_\_\_\_\_\_\_\_\_\_
 
-Tools
+\newpage
 
-OBS Studio (recording), Figma (prototype), Canva (poster/video ends). No paid tools needed per syllabus list.
+\section*{Practical No.10: Develop Prototype Using No-Code AI Tools and Prepare Demo Video (2--3}\addcontentsline{toc}{section}{Practical 10}
+Date: ....................\\
 
-Observations
+\subsection*{A. Objective}
+The objective of this practical is to enable students to develop a prototype of an AI product using no-code AI tools and demonstrate its functionality through a short video presentation.
+
+
+\subsection*{B. Expected Program Outcomes (POs)}
+PO3, PO5, PO9, PO10
+
+
+\subsection*{C. Expected Skills to be developed based on competency:}
+- Prototype development skill - UI/UX design skill - Video presentation skill - Project demonstration skill
+
+
+\subsection*{D. Expected Course Outcomes (Cos)}
+CO4: Discuss the applications of AI in social media, content creation, and recommendation systems along with associated risks.
+
+
+\subsection*{E. Practical Outcome (PRo)}
+Develop prototype using no-code AI tools and prepare a 2--3 minute demo video.
+
+
+\subsection*{F. Expected Affective domain Outcome (ADos)}
+Develop confidence and teamwork while demonstrating AI product prototypes.
+
+
+\subsection*{G. Prerequisite Theory:}
+- No-code AI tools - AI Product Prototype - UI Mock-up Design - Figma ,Canva - Google Teachable Machine - Demo Video Preparation - User Interface Design
+
+
+\subsection*{H. Resources/Equipment Required}
+Sr. No. Instrument/Equipment /Components/Trainer kit Specification Quanti ty 1 Laptop / Desktop with Internet Connection Any processor above i3 and any operating system 1 2 No-Code Tool (Figma, Canva, Glide, AppSheet, Bravo Studio, OBS Studio , Loom , Canva Video Editor, Google Teachable Machine etc.) No-Code AI Platform, Screen Recording Tool, Online UI Design Tool 1
+
+
+\subsection*{I. Safety and necessary Precautions followed:}
+a. Use licensed or free educational software. b. Store project files safely. c. Avoid using copyrighted media without permission. d. Verify prototype functionality before recording. e. Protect confidential project information.
+
+
+\subsection*{J. Procedure to be followed/Source code:}
+a. Select the AI product developed in previous practicals. b. Design UI screens using Figma or Canva. c. Develop a clickable prototype. d. Integrate AI workflow conceptually. e. Demonstrate major product features. f. Record a 2--3 minute demonstration video. g. Explain product objectives, users and functionality. h. Save prototype and video files. i. Present the prototype before the instructor.
+
+
+\subsection*{K. Observations and Calculations/Input-Output (Filled for Pramaan)}
+
+\textbf{Prototype (honest statement):} Pramaan itself is coded software; for this practical the prototype artefact is (a) the clickable Figma-style wireframe from Practical 5 (diagrams/wireframe.png, screens linked by flow arrows) and (b) the live GitHub Pages landing deployed camera-ready. The demo video screen-records the real product (stronger than a mock).
+
+
+\textbf{Demo video storyboard:} 0:00 hook 'Why most backtests lie' -> 0:30 landing/one-liner -> 1:00 configure SMA(20,50), Rs. 1,00,000 -> 1:30 Profit Mirage: costs ON vs OFF gap -> 2:00 Statutory Tollgate waterfall -> 2:20 PBO 60\% traffic-light verdict -> 2:45 export/print Honesty Report -> close 'Prove your edge before you deploy a rupee.' Full storyboard: practicals/code/ equivalent table in lab file.
+
+
+\textbf{Tools:} OBS Studio (recording), Figma (prototype), Canva (poster/video ends). No paid tools needed per syllabus list.
+
 
 Video file: record locally, keep copy with submission (aipd/demo/pramaan\_demo\_2min.mp4 placeholder note -- recording is a human task, script above is shot-ready). Prototype tested by a peer picking 'Run backtest' without instructions (usability check).
 
-Conclusion
 
+\vspace{2cm}
+\hrulefill\ (observation space)\newpage
+
+\subsection*{L. Conclusion}
 Clickable prototype derisks UI copy; recording the real engine proves the product beyond mock-up fidelity.
 
-Quiz answers
 
-Prototype = testable pre-release model. No-code tools trade custom power for speed. Demo video = hooks, shows core loop, ends with verdict/CTA.
-
-References
-
-- GTU AIPD syllabus DI05016021 (Units above)
-
-- /home/legion/projects/Quantlab repo artefacts cited per section (README, ARCHITECTURE.md, experiments/, privacy-policy.md) -- see EVIDENCE\_MAP.md
+\subsection*{M. Practical related Quiz.}
+- What is a prototype? - What is a no-code AI tool? - What is Figma used for? - What is Google Teachable Machine? - Why is UI design important? - What should be included in a demo video? - What is a clickable prototype? - What are the benefits of no-code development?
 
 
-\section*{Practical 11: Draft Data Protection Plan and AI Ethical Usage Policy}
-\addcontentsline{toc}{section}{Practical 11: Draft Data Protection Plan and AI Ethical Usage Policy}
-Data Protection Plan
+\subsection*{N. References / Suggestions}
+- https://learndigital.withgoogle.com/digitalgarage https://www.figma.com/ - https://www.canva.com/ - https://www.glideapps.com/ - https://obsproject.com/ - https://teachablemachine.withgoogle.com - https://obsproject.com
 
-Data collected: market data (non-personal), strategy params, computed results -- all local/SQLite by default. No accounts, no tracking cookies, no sale/share. Lifecycle: collect (public NSE via yfinance) -> minimise (only needed symbols/dates) -> store (local, SHA-256 manifest) -> retain (user-deletable trials) -> dispose (delete = gone). Consent: not applicable to PII since none is collected; if accounts are added, DPDP 2023 consent/access/erasure rights apply and must be built before launch. Security: env-only keys, HTTPS in hosted mode.
 
-AI Ethical Usage Policy
+\textbf{Pramaan evidence:} see EVIDENCE\_MAP.md (experiments/, src/api/, cost\_profiles/, privacy-policy.md).
 
-1) No financial advice, no return promises -- education/research tool. 2) Show uncertainty (CI on PBO, DSR verdict) -- never a bare 'buy'. 3) Disclose limitations (survivorship bias, daily bars, long-only). 4) User responsible for investment decisions; Pramaan is not SEBI-registered advice. 5) AI explainer (future) labelled as AI, human-reviewed, may err. 6) Fairness: same engine/numbers for every user (deterministic run\_id).
 
-Observations
+\subsection*{O. Assessment-Rubrics}
+\begin{longtable}{p{3.2cm}p{1.6cm}p{3.4cm}p{3.4cm}p{3.2cm}p{1.2cm}}
+\toprule Criteria & Weightage & Good (5-4) & Satisfactory (3-2) & Need Improvement (1-0) & Marks\\\midrule
+\endfirsthead
+C1: Problem Understanding \& Analysis & 20\% & Clearly understands problem and user requirements & Partial understanding, minor gaps & Limited understanding & \\
+C2: Application of Knowledge \& Skills & 20\% & Correctly applies concepts, methods, tools & Partially applies, minor errors & Limited/incorrect application & \\
+C3: Quality \& Creativity of Output & 20\% & Complete, accurate, creative, meets all requirements & Partially complete/accurate & Incomplete or does not meet requirements & \\
+C4: Interpretation \& Justification & 20\% & Clearly explains results, justifies decisions & Partial explanation & Unclear/incomplete explanation & \\
+C5: Documentation \& Presentation & 20\% & Well-organised, properly documented & Adequately documented, minor issues & Poorly organised/incomplete & \\
+\bottomrule
+\end{longtable}
+Total Marks: \_\_\_\_\_\_\_\_ \qquad Signature: \_\_\_\_\_\_\_\_\_\_\_\_
+
+\newpage
+
+\section*{Practical No.11: Draft Data Protection Plan and AI Ethical Usage Policy}\addcontentsline{toc}{section}{Practical 11}
+Date: ....................\\
+
+\subsection*{A. Objective}
+The objective of this practical is to make students understand data privacy, AI ethics, and responsible AI practices by preparing a Data Protection Plan and an AI Ethical Usage Policy for an AI product.
+
+
+\subsection*{B. Expected Program Outcomes (POs)}
+PO6, PO7, PO9
+
+
+\subsection*{C. Expected Skills to be developed based on competency:}
+- Data privacy analysis skill - Ethical decision-making skill - Policy drafting skill - Technical documentation skill
+
+
+\subsection*{D. Expected Course Outcomes (Cos)}
+CO5: Explain data privacy concepts, governance principles, and responsible AI practices.
+
+
+\subsection*{E. Practical Outcome (PRo)}
+Draft Data Protection Plan and AI Ethical Usage Policy.
+
+
+\subsection*{F. Expected Affective domain Outcome (ADos)}
+Develop responsibility and ethical awareness while designing AI-enabled systems.
+
+
+\subsection*{G. Prerequisite Theory:}
+- Data Privacy Concepts - Personal Data and Sensitive Data - Data Lifecycle in AI Systems - Data Minimization Principle - Data Anonymization - Transparency and User Consent - Responsible AI Principles - AI Governance - Indian Data Protection Law (Basic Overview)
+
+
+\subsection*{H. Resources/Equipment Required}
+Sr. No. Instrument/Equipment /Components/Trainer kit Specification Quanti ty 1 Laptop / Desktop with Internet Connection Any processor above i3 and any operating system 1 2 MS Word / Google Docs Documentation Tool 1
+
+
+\subsection*{I. Safety and necessary Precautions followed:}
+a. Do not use real personal or confidential data. b. Follow ethical AI practices while preparing documents. c. Respect privacy laws and institutional guidelines. d. Store documents securely. e. Use authentic reference materials. K .Procedure to be followed/Source code: a. Select the AI product developed in previous practicals. b. Identify the types of user data collected. c. Classify data as personal, sensitive, or non-personal. d. Prepare the Data Lifecycle for the product. e. Identify privacy risks. f. Apply the Data Minimization Principle. g. Define user consent requirements. h. Prepare a Data Protection Plan. i. Draft an AI Ethical Usage Policy including fairness, transparency, accountability, privacy, and responsible AI practices. j. Present the policy document to the instructor.
+
+
+\subsection*{K. Observations and Calculations/Input-Output (Filled for Pramaan)}
+
+\textbf{Data Protection Plan:} Data collected: market data (non-personal), strategy params, computed results -- all local/SQLite by default. No accounts, no tracking cookies, no sale/share. Lifecycle: collect (public NSE via yfinance) -> minimise (only needed symbols/dates) -> store (local, SHA-256 manifest) -> retain (user-deletable trials) -> dispose (delete = gone). Consent: not applicable to PII since none is collected; if accounts are added, DPDP 2023 consent/access/erasure rights apply and must be built before launch. Security: env-only keys, HTTPS in hosted mode.
+
+
+\textbf{AI Ethical Usage Policy:} 1) No financial advice, no return promises -- education/research tool. 2) Show uncertainty (CI on PBO, DSR verdict) -- never a bare 'buy'. 3) Disclose limitations (survivorship bias, daily bars, long-only). 4) User responsible for investment decisions; Pramaan is not SEBI-registered advice. 5) AI explainer (future) labelled as AI, human-reviewed, may err. 6) Fairness: same engine/numbers for every user (deterministic run\_id).
+
 
 Policy distilled from shipped privacy-policy.md, terms-of-service.md, SECURITY.md (repo root) -- adapted, not pasted blindly; DPDP/GDPR-style rights section added.
 
-Conclusion
 
+\vspace{2cm}
+\hrulefill\ (observation space)\newpage
+
+\subsection*{L. Conclusion}
 Data-minimisation by architecture (no PII) turned the privacy plan from paperwork into a design property.
 
-Quiz answers
 
-Sensitive data needs heightened protection. Minimisation = collect only what's needed. Anonymisation removes identifiability. Consent must be free, specific, informed, withdrawable (DPDP).
-
-References
-
-- GTU AIPD syllabus DI05016021 (Units above)
-
-- /home/legion/projects/Quantlab repo artefacts cited per section (README, ARCHITECTURE.md, experiments/, privacy-policy.md) -- see EVIDENCE\_MAP.md
+\subsection*{M. Conclusion}
 
 
-\section*{Practical 12: Perform AI risk assessment and design mitigation strategy}
-\addcontentsline{toc}{section}{Practical 12: Perform AI risk assessment and design mitigation strategy}
-Risk register (threat -> severity -> mitigation)
 
-1) Lookahead bias (High) -> T+1 fills + CPCV embargo + determinism tests. 2) Overfitting/curve-fitting (High) -> DSR (0/133 greater-than0.95 disclosed), PBO with CI, traffic-light verdict. 3) Survivorship bias (Medium) -> disclosed limitation, exposure/alpha/beta metrics. 4) Prompt injection (future LLM layer, Medium) -> run\_id-only inputs, allow-list fields, output moderation, human approval. 5) API key leak (High) -> env/keyring only, git-scan, rotation. 6) AI hallucinated returns/misinformation (High) -> explainer may only restate engine JSON numbers + disclaimer, never invent. 7) Data breach (Low -- no PII) -> local-first storage. 8) Model misuse: fake-signal marketing (Medium) -> no guaranteed-return claims policy (P11).
+\subsection*{N. Practical related Quiz.}
+- What is personal data? - What is sensitive personal data? - What is data minimization? - Why is user consent important? - What is data anonymization? - What are Responsible AI principles? - What is AI Governance? - Why is AI ethics important?
 
-Checklist
 
-AI Risk Assessment Checklist (Unit 6.2.7) with pass/fail per row in lab file; input validation, output moderation, logging/monitoring (trial ledger doubles as audit log), human-in-loop review points marked.
+\textbf{Pramaan evidence:} see EVIDENCE\_MAP.md (experiments/, src/api/, cost\_profiles/, privacy-policy.md).
 
-Observations
+
+\subsection*{O. Assessment-Rubrics}
+\begin{longtable}{p{3.2cm}p{1.6cm}p{3.4cm}p{3.4cm}p{3.2cm}p{1.2cm}}
+\toprule Criteria & Weightage & Good (5-4) & Satisfactory (3-2) & Need Improvement (1-0) & Marks\\\midrule
+\endfirsthead
+C1: Problem Understanding \& Analysis & 20\% & Clearly understands problem and user requirements & Partial understanding, minor gaps & Limited understanding & \\
+C2: Application of Knowledge \& Skills & 20\% & Correctly applies concepts, methods, tools & Partially applies, minor errors & Limited/incorrect application & \\
+C3: Quality \& Creativity of Output & 20\% & Complete, accurate, creative, meets all requirements & Partially complete/accurate & Incomplete or does not meet requirements & \\
+C4: Interpretation \& Justification & 20\% & Clearly explains results, justifies decisions & Partial explanation & Unclear/incomplete explanation & \\
+C5: Documentation \& Presentation & 20\% & Well-organised, properly documented & Adequately documented, minor issues & Poorly organised/incomplete & \\
+\bottomrule
+\end{longtable}
+Total Marks: \_\_\_\_\_\_\_\_ \qquad Signature: \_\_\_\_\_\_\_\_\_\_\_\_
+
+\newpage
+
+\section*{Practical No.12: Perform AI Risk Assessment and Design Mitigation Strategy}\addcontentsline{toc}{section}{Practical 12}
+Date: ....................\\
+
+\subsection*{A. Objective:}
+The objective of this practical is to make students identify common AI security threats, evaluate associated risks, and design suitable mitigation strategies for AI-based systems.
+
+
+\subsection*{B. Expected Program Outcomes (POs)}
+PO2, PO4, PO5, PO6
+
+
+\subsection*{C. Expected Skills to be developed based on competency:}
+- Risk identification skill - Security analysis skill - Problem-solving skill - Technical reporting skill
+
+
+\subsection*{D. Expected Course Outcomes (Cos)}
+CO6: Apply knowledge of AI threats to identify appropriate mitigation strategies in basic scenarios.
+
+
+\subsection*{E. Practical Outcome (PRo)}
+Perform AI risk assessment and design mitigation strategy.
+
+
+\subsection*{F. Expected Affective domain Outcome (ADos)}
+Develop responsibility towards secure, safe, and trustworthy AI system development.
+
+
+\subsection*{G. Prerequisite Theory:}
+- AI Threats ,Data Breaches - Prompt Injection Attacks, Model Misuse - Bias and Discrimination - AI-generated Phishing , Deepfakes and Misinformation - Input Validation , Output Moderation - Secure API Key Handling , Access Control - Logging and Monitoring ,Human-in-the-loop Review , AI Risk Assessment Checklist
+
+
+\subsection*{H. Resources/Equipment Required}
+Sr. No. Instrument/Equipment /Components/Trainer kit Specification Quanti ty 1 Laptop/Desktop with Internet Connection Any processor above i3 and any operating system 1 2 MS Word / Google Docs Documentation Tool 1
+
+
+\subsection*{I. Safety and necessary Precautions followed:}
+a. Use only sample datasets and case studies. b. Do not expose confidential credentials. c. Follow responsible AI security practices. d. Use strong passwords and secure storage. e. Maintain academic integrity while preparing reports.
+
+
+\subsection*{J. Procedure to be followed/Source code:}
+a. Select the AI product developed in previous practicals. b. Identify possible AI security threats. c. Categorize threats according to severity. d. Identify vulnerable components of the AI system. e. Prepare a simple AI Risk Assessment Checklist. f. Suggest mitigation strategies for each identified threat. g. Include input validation and output moderation mechanisms. h. Recommend secure API key management practices. i. Suggest human-in-the-loop review wherever applicable. j. Prepare the final AI Risk Assessment Report. k. Present the findings before the instructor.
+
+
+\subsection*{K. Observations and Calculations/Input-Output (Filled for Pramaan)}
+
+\textbf{Risk register (threat -> severity -> mitigation):} 1) Lookahead bias (High) -> T+1 fills + CPCV embargo + determinism tests. 2) Overfitting/curve-fitting (High) -> DSR (0/133 at least0.95 disclosed), PBO with CI, traffic-light verdict. 3) Survivorship bias (Medium) -> disclosed limitation, exposure/alpha/beta metrics. 4) Prompt injection (future LLM layer, Medium) -> run\_id-only inputs, allow-list fields, output moderation, human approval. 5) API key leak (High) -> env/keyring only, git-scan, rotation. 6) AI hallucinated returns/misinformation (High) -> explainer may only restate engine JSON numbers + disclaimer, never invent. 7) Data breach (Low -- no PII) -> local-first storage. 8) Model misuse: fake-signal marketing (Medium) -> no guaranteed-return claims policy (P11).
+
+
+\textbf{Checklist:} AI Risk Assessment Checklist (Unit 6.2.7) with pass/fail per row in lab file; input validation, output moderation, logging/monitoring (trial ledger doubles as audit log), human-in-loop review points marked.
+
 
 Residual risk after mitigation: Medium (statistical honesty risks can be reduced, not eliminated -- stated plainly).
 
-Conclusion
 
+\vspace{2cm}
+\hrulefill\ (observation space)\newpage
+
+\subsection*{L. Conclusion}
 The register is evidence-based: every High risk already has a shipped mitigation + test (73-test suite), which is exactly the CO6 outcome.
 
-Quiz answers
 
-Prompt injection = malicious text hijacking model instructions. Deepfake = synthetic media impersonation. Mitigation = reduce likelihood/impact before launch.
-
-References
-
-- GTU AIPD syllabus DI05016021 (Units above)
-
-- /home/legion/projects/Quantlab repo artefacts cited per section (README, ARCHITECTURE.md, experiments/, privacy-policy.md) -- see EVIDENCE\_MAP.md
+\subsection*{M. Practical related Quiz.}
+- What is an AI threat? - What is prompt injection? - What is model misuse? - What is AI-generated phishing? - What is output moderation? - Why is secure API key handling important? - What is Human-in-the-loop Review? - Why is AI risk assessment necessary?
 
 
-\newpage\section*{Continuous Assessment Sheet}\addcontentsline{toc}{section}{Continuous Assessment}
-Name: \_\_\_\_\_\_\_\_\_\_\_\_\_\_ \quad Enrollment No: \_\_\_\_\_\_\_\_\_\_\_\_\_\_ \quad Term: \_\_\_\_\_\_\_\_\_\_\_\_\_\_\\
-\begin{longtable}{p{0.7cm}p{9cm}p{1.4cm}p{2cm}p{1.6cm}p{1.4cm}}
-\toprule Sr. & Practical Outcome & Page & Date & Marks (25) & Sign\\\midrule
-1&Define AI product idea, problem, users, 3 core features&&&\\
-2&AI system architecture: Data/Model/Interface/Feedback&&&\\
+\subsection*{N. References / Suggestions}
+- https://owasp.org - https://www.nist.gov
+
+
+\textbf{Pramaan evidence:} see EVIDENCE\_MAP.md (experiments/, src/api/, cost\_profiles/, privacy-policy.md).
+
+
+\subsection*{O. Assessment-Rubrics}
+\begin{longtable}{p{3.2cm}p{1.6cm}p{3.4cm}p{3.4cm}p{3.2cm}p{1.2cm}}
+\toprule Criteria & Weightage & Good (5-4) & Satisfactory (3-2) & Need Improvement (1-0) & Marks\\\midrule
+\endfirsthead
+C1: Problem Understanding \& Analysis & 20\% & Clearly understands problem and user requirements & Partial understanding, minor gaps & Limited understanding & \\
+C2: Application of Knowledge \& Skills & 20\% & Correctly applies concepts, methods, tools & Partially applies, minor errors & Limited/incorrect application & \\
+C3: Quality \& Creativity of Output & 20\% & Complete, accurate, creative, meets all requirements & Partially complete/accurate & Incomplete or does not meet requirements & \\
+C4: Interpretation \& Justification & 20\% & Clearly explains results, justifies decisions & Partial explanation & Unclear/incomplete explanation & \\
+C5: Documentation \& Presentation & 20\% & Well-organised, properly documented & Adequately documented, minor issues & Poorly organised/incomplete & \\
+\bottomrule
+\end{longtable}
+Total Marks: \_\_\_\_\_\_\_\_ \qquad Signature: \_\_\_\_\_\_\_\_\_\_\_\_
+
+\newpage
+
+
+\section*{Continuous Assessment Sheet}\addcontentsline{toc}{section}{Continuous Assessment}
+Name: \_\_\_\_\_\_\_\_\_\_\_\_\_\_ \quad Enrolment No: \_\_\_\_\_\_\_\_\_\_\_\_\_\_ \quad Term: \_\_\_\_\_\_\_\_\_\_
+\begin{longtable}{p{0.7cm}p{9.5cm}p{1.3cm}p{2.2cm}p{1.8cm}p{1.4cm}}
+\toprule Sr. & Practical Outcome & Page & Date & Marks (25) & Sign\\\midrule\endfirsthead
+1&Define AI product idea, problem, users, features&&&\\
+2&Architecture: Data/Model/Interface/Feedback&&&\\
 3&Data components, classification, risks&&&\\
 4&Persona, Empathy Map, Customer Journey&&&\\
 5&Interaction flow + UI wireframe&&&\\
-6&MVP features + prioritization matrix&&&\\
+6&MVP + prioritization matrix&&&\\
 7&Business Model Canvas + monetization&&&\\
 8&AI integration plan: API, cost, security&&&\\
 9&Social media campaign + content&&&\\
 10&No-code prototype + demo video&&&\\
-11&Data Protection Plan + Ethical Usage Policy&&&\\
+11&Data Protection Plan + Ethical Policy&&&\\
 12&AI risk assessment + mitigation&&&\\
 \bottomrule\end{longtable}
 \end{document}
