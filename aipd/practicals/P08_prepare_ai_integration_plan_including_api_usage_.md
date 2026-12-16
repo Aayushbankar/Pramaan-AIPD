@@ -1,6 +1,6 @@
 # Practical 8: Prepare AI integration plan including API usage, cost awareness, and security
 
-**Subject:** AI Product Design (DI05016021) · **Product:** Pramaan · **CO:** {co} · **PO:** {po}
+**Subject:** AI Product Design (DI05016021) · **Product:** Pramaan · **CO:** CO3 · **PO:** PO2, PO5, PO7
 
 ---
 

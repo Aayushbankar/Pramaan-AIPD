@@ -1,6 +1,6 @@
 # Practical 5: Design AI interaction flow and basic UI wireframe
 
-**Subject:** AI Product Design (DI05016021) · **Product:** Pramaan · **CO:** {co} · **PO:** {po}
+**Subject:** AI Product Design (DI05016021) · **Product:** Pramaan · **CO:** CO2 · **PO:** PO3, PO5, PO9
 
 ---
 

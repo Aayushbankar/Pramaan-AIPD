@@ -1,6 +1,6 @@
 # Practical 6: Define Minimum Viable Product (MVP) features and prepare feature prioritization matrix
 
-**Subject:** AI Product Design (DI05016021) · **Product:** Pramaan · **CO:** {co} · **PO:** {po}
+**Subject:** AI Product Design (DI05016021) · **Product:** Pramaan · **CO:** CO3 · **PO:** PO3, PO5, PO10
 
 ---
 

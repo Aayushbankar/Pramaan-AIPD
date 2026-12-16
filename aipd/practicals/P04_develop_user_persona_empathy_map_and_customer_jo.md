@@ -1,6 +1,6 @@
 # Practical 4: Develop User Persona, Empathy Map, and Customer Journey Map
 
-**Subject:** AI Product Design (DI05016021) · **Product:** Pramaan · **CO:** {co} · **PO:** {po}
+**Subject:** AI Product Design (DI05016021) · **Product:** Pramaan · **CO:** CO2 · **PO:** PO2, PO3, PO8
 
 ---
 

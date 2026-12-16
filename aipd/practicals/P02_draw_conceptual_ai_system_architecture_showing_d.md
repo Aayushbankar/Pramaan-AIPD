@@ -1,6 +1,6 @@
 # Practical 2: Draw conceptual AI system architecture showing Data, Model, Interface, and Feedback Loop
 
-**Subject:** AI Product Design (DI05016021) · **Product:** Pramaan · **CO:** {co} · **PO:** {po}
+**Subject:** AI Product Design (DI05016021) · **Product:** Pramaan · **CO:** CO1 · **PO:** PO1, PO3, PO5
 
 ---
 

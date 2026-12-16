@@ -1,6 +1,6 @@
 # Practical 12: Perform AI risk assessment and design mitigation strategy
 
-**Subject:** AI Product Design (DI05016021) · **Product:** Pramaan · **CO:** {co} · **PO:** {po}
+**Subject:** AI Product Design (DI05016021) · **Product:** Pramaan · **CO:** CO6 · **PO:** PO2, PO4, PO5, PO6
 
 ---
 

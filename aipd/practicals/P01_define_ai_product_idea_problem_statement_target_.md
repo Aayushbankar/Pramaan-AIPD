@@ -1,6 +1,6 @@
 # Practical 1: Define AI product idea, problem statement, target users, and minimum 3 core features
 
-**Subject:** AI Product Design (DI05016021) · **Product:** Pramaan · **CO:** {co} · **PO:** {po}
+**Subject:** AI Product Design (DI05016021) · **Product:** Pramaan · **CO:** CO1 · **PO:** PO2, PO3, PO9
 
 ---
 

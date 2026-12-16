@@ -1,6 +1,6 @@
 # Practical 11: Draft Data Protection Plan and AI Ethical Usage Policy
 
-**Subject:** AI Product Design (DI05016021) · **Product:** Pramaan · **CO:** {co} · **PO:** {po}
+**Subject:** AI Product Design (DI05016021) · **Product:** Pramaan · **CO:** CO5 · **PO:** PO6, PO7, PO9
 
 ---
 

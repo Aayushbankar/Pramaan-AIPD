@@ -1,6 +1,6 @@
 # Practical 3: Identify and describe Data components, classify data types, and identify risks
 
-**Subject:** AI Product Design (DI05016021) · **Product:** Pramaan · **CO:** {co} · **PO:** {po}
+**Subject:** AI Product Design (DI05016021) · **Product:** Pramaan · **CO:** CO1, CO5 · **PO:** PO2, PO4, PO6
 
 ---
 

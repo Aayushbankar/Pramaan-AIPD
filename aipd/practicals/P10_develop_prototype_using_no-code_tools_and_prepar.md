@@ -1,6 +1,6 @@
 # Practical 10: Develop prototype using no-code tools and prepare demo video (2–3 minutes)
 
-**Subject:** AI Product Design (DI05016021) · **Product:** Pramaan · **CO:** {co} · **PO:** {po}
+**Subject:** AI Product Design (DI05016021) · **Product:** Pramaan · **CO:** CO4 · **PO:** PO3, PO5, PO9, PO10
 
 ---
 

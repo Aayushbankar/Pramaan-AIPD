@@ -1,6 +1,6 @@
 # Practical 7: Develop Business Model Canvas and identify AI monetization strategy
 
-**Subject:** AI Product Design (DI05016021) · **Product:** Pramaan · **CO:** {co} · **PO:** {po}
+**Subject:** AI Product Design (DI05016021) · **Product:** Pramaan · **CO:** CO3 · **PO:** PO3, PO5, PO10
 
 ---
 
